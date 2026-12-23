@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg"><title>Pipe Doctor user guide</title>
+<style>
+:root{--bg:#0d1015;--panel:#151920;--ink:#dde2ea;--head:#fff;--mute:#98a2b3;--line:#29303b;--accent:#76a7ff;--note:#3a2c0f;--notet:#ffdc98;--code:#262d38}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+a{color:var(--accent)}h1,h2,h3{color:var(--head);line-height:1.4;text-wrap:balance}
+.wrap{display:grid;grid-template-columns:260px minmax(0,820px);gap:56px;max-width:1200px;margin:auto;padding:0 28px}
+nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 0;font-size:14px}nav b{display:block;color:var(--head);margin-bottom:10px;font-size:15px}
+nav a{display:block;color:var(--mute);text-decoration:none;padding:4px 0}nav a:hover{color:var(--accent)}
+main{padding:44px 0 90px}h1{font-size:34px;margin:0 0 6px}h2{font-size:25px;margin:64px 0 14px;padding-top:22px;border-top:1px solid var(--line)}h3{font-size:18px;margin:32px 0 6px}
+p{margin:10px 0}li{margin:5px 0}.mute{color:var(--mute);font-size:14px}
+figure{margin:20px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+.cover{display:none}.half{max-width:380px}.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:400}td:first-child{color:var(--head);min-width:7em}
+.note{background:var(--note);color:var(--notet);border-radius:8px;padding:12px 16px}code,kbd{background:var(--code);border-radius:4px;padding:1px 6px;font:14px Consolas,monospace}
+@media(max-width:900px){.wrap{display:block;padding:0 18px}nav{position:static;max-height:none;padding:22px 0 0}main{padding-top:22px}h1{font-size:27px}h2{font-size:22px}}
+@page{size:A4;margin:16mm 15mm}
+@media print{:root{--bg:#fff;--panel:#fff;--ink:#1c222c;--head:#111827;--mute:#566072;--line:#d0d6e0;--accent:#1f5fdc;--note:#fdf1dc;--notet:#6d4000;--code:#edf2f4}
+body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:none}nav{position:static;max-height:none;overflow:visible;columns:2;padding:0 0 10px;font-size:10pt}nav b{column-span:all}main{padding:0}h1{font-size:23pt}h2{font-size:16pt;margin-top:26pt;break-after:avoid}h3{font-size:12pt;break-after:avoid;margin-top:16pt}figure,tr,.note{break-inside:avoid}table{font-size:9.5pt}.half{max-width:300px}.web,h1{display:none}.cover{display:block;column-span:all;font-size:23pt;font-weight:700;color:var(--head);line-height:1.4;margin-bottom:14pt}tr:first-child{break-after:avoid}}
+</style></head><body><div class="wrap">
+<nav><div class="cover">Pipe Doctor<br>User guide</div><b>Contents</b>
+<a href="#start">1. Get started in five minutes</a><a href="#screen">2. The screen</a><a href="#prepare">3. Preparing data</a><a href="#data">4. Data: loading and filtering</a><a href="#fix">5. Repair: checking the network</a><a href="#calc">6. Simulate: pressure through the day</a><a href="#plan">7. Scenario: closing and resizing pipes</a><a href="#risk">8. Analysis: failure, fire flow, water age</a><a href="#map">9. Map and basemaps</a><a href="#out">10. Reports, exports and saving</a><a href="#keys">11. Shortcuts</a><a href="#faq">12. Common questions</a><a href="#method">13. Calculation methods</a><a href="#limits">14. Scope and limits</a><a href="#words">15. Glossary</a><a href="#source">16. Data sources</a>
+</nav><main>
+<h1>Pipe Doctor<br>User guide</h1>
+<p class="mute">December 2026 version<span class="web">　<a href="app/?lang=en">Open the app</a>　<a href="manual-en.pdf">Download PDF</a>　<a href="manual.html">中文</a></span></p>
+<p>Pipe Doctor turns water network GIS data into a hydraulic model that can be calculated. GIS data is usually made for maps and asset records. Pipes often miss each other by a few centimetres, and diameters or elevations are missing, so the data cannot be used to calculate pressure as it is. The app finds these issues, repairs what it can, lists the rest for you to decide, and then uses EPANET to calculate pressure and flow through the day.</p>
+<p>With a model you can answer questions such as: Where is pressure too low? If this pipe bursts, who loses water? Can the hydrants deliver enough? Would a larger pipe help?</p>
+<figure><img src="manual/en/calc.jpg" alt="Simulate page with nodes coloured by pressure"><figcaption>Real pipes of Turangi, New Zealand. Each dot is a node. The colour shows pressure, and red is below the requirement.</figcaption></figure>
+<h2 id="start">1. Get started in five minutes</h2>
+<p>There is nothing to install and no sign-up. Open <a href="https://pipe-doctor.github.io/app/?lang=en">pipe-doctor.github.io/app</a> in Chrome or Edge on a computer. It also works on a phone, but editing is easier on a computer.</p>
+<ol><li>On the home page, click “Open the sample project”. The app loads about 4,900 pipes, repairs them and runs the first calculation.</li>
+<li>The left panel shows “Repair”, which lists the issues found in the data. Click one to move the map to it.</li>
+<li>Click “Simulate”. The four figures at the top describe the current time. Drag the timeline at the bottom, or press play, to see pressure change from night to the morning peak.</li>
+<li>Zoom in, click a pipe and choose “Close this pipe” in the card at the top right. This simulates a burst. Open “Scenario” to compare before and after.</li>
+<li>Open “Analysis” and click “Start analysis” under “Pipe failure analysis”. The app closes the 300 segments with the largest flows one at a time and ranks their impact.</li>
+<li>Click “Export” at the top right, then “Preview report”. You can print the report to PDF.</li></ol>
+<p>Press <kbd>Ctrl+Z</kbd> to undo a mistake.</p>
+<h3>Home page</h3>
+<figure><img src="manual/en/home.jpg" alt="Home page with projects and samples"><figcaption>The home page lists the projects stored on this computer and three samples.</figcaption></figure>
+<ul><li>Click “New project” and choose files, or drop them in.</li><li>“My projects” is sorted by last change. Click a project to continue. Point at it to show the delete button.</li><li>Inside a project, click the logo or “All projects” to return. The browser's back button does the same, and nothing is lost.</li></ul>
+<h3>The three samples</h3>
+<div class="t"><table><tr><th>Sample<th>Use it to</tr>
+<tr><td>Real town network<td>See how the app handles real data. The pipes are public data. Reservoir head and demand are assumed, so the results do not describe the actual local supply.</tr>
+<tr><td>Practice network<td>Practise repairs. It has 185 fictional pipes with gaps, duplicates and missing diameters added on purpose.</tr>
+<tr><td>EPANET example Net3<td>See a model with pumps and tanks. It comes with EPANET and simulates 7 days.</tr></table></div>
+<p>Change the samples freely. After the first change, the app stores a copy in “My projects” and leaves the sample as it was.</p>
+<h2 id="screen">2. The screen</h2>
+<figure><img src="manual/en/fix.jpg" alt="The Repair page"><figcaption>Steps and settings on the left, map on the right, timeline at the bottom.</figcaption></figure>
+<div class="t"><table><tr><th>Place<th>Purpose</tr>
+<tr><td>Sidebar<td>Five steps: Data, Repair, Simulate, Scenario and Analysis. Work from top to bottom or jump between them. Click the current step again to collapse the panel. “Repair” is absent for .inp models. “Display” at the bottom sets the theme, sidebar colour and language.</tr>
+<tr><td>Panel<td>Settings and results of the current step.</tr>
+<tr><td>Top left<td>The logo and “All projects” lead to the home page. Click the project name to rename it, download the project file or make a copy. The text beside it shows whether the project is saved.</tr>
+<tr><td>Search box<td>Type part of a pipe or node ID and press Enter to go to the first match, or choose with the arrow keys.</tr>
+<tr><td>Top right<td>Undo, redo and export.</tr>
+<tr><td>Map, top left<td>Switch between source data and model, and choose what the colours show.</tr>
+<tr><td>Map, right side<td>From top to bottom: basemap, zoom in, zoom out, show all, show values, save map image.</tr>
+<tr><td>Legend<td>The meaning of each colour and the count in each class.</tr>
+<tr><td>Timeline<td>Drag to see another time. The shape behind it is total demand, and the highest point is marked “peak”.</tr></table></div>
+<h3>Map symbols</h3>
+<ul><li>Dots are nodes, where pipes join or water is used.</li><li>Squares are sources and cup shapes are tanks. Circles marked P and V are pumps and valves.</li><li>Thicker lines are larger pipes. Arrows show the flow direction.</li><li>Red dashed lines are closed pipes. In “Data” and “Repair” they also mark pipes that are not connected to a source.</li></ul>
+<h3>Selecting a pipe or node</h3>
+<figure class="half"><img src="manual/en/detail.jpg" alt="Node card"><figcaption>Node card</figcaption></figure>
+<p>Click a node for its elevation, demand, pressure and daily pressure curve. Click a pipe for its diameter, length, material, flow and velocity. If a chart has two lines, the dashed one is the existing network and the solid one is the scenario. Press <kbd>Esc</kbd> or click × to close the card.</p>
+<h3>Supply path and profile</h3>
+<p>“Supply path and profile” in a node card follows the water back to its source at the current time, marks the route on the map and draws a profile.</p>
+<figure><img src="manual/en/profile.jpg" alt="Supply path profile"><figcaption>The upper line is the hydraulic grade and the lower line is the ground. The gap between them is the pressure.</figcaption></figure>
+<p>Where the upper line falls steeply, head loss is high, often because the pipe is small or the flow is large. Where the ground rises, terrain lowers the pressure. The chart helps you tell the two causes apart.</p>
+<h2 id="prepare">3. Preparing data</h2>
+<h3>Supported files</h3>
+<div class="t"><table><tr><th>Format<th>Notes</tr><tr><td>Shapefile<td>Select .shp, .dbf, .prj and .cpg (if present) together, or put them in one zip. A .shp alone has no diameters or other attributes.</tr><tr><td>GeoJSON<td>.geojson or .json.</tr><tr><td>EPANET model<td>.inp with node coordinates, that is, a <code>[COORDINATES]</code> section.</tr><tr><td>Project file<td>.json downloaded from this app, with data and all settings.</tr></table></div>
+<p>CAD drawings such as DWG cannot be read directly. Convert them to Shapefile in GIS software first, and turn labels such as diameters into attributes.</p>
+<h3>Layers</h3>
+<p>A pipe layer is required. A point layer is optional but makes results more reliable, because elevations, sources and demand are usually stored on points. You can select several layers at once.</p>
+<div class="t"><table><tr><th>Pipe attribute<th>If missing</tr><tr><td>Diameter<td>Estimated from connected pipes, or 200 mm if there are none, and listed for checking.</tr><tr><td>Material<td>A roughness factor C of 120 is used.</tr><tr><td>Pipe ID<td>Numbered automatically.</tr></table></div>
+<div class="t"><table><tr><th>Point attribute<th>Purpose</tr><tr><td>Type<td>Points whose type contains “reservoir”, “source”, “treatment” or “pumping” are treated as sources. Points containing “spot” are only used for elevation.</tr><tr><td>Elevation<td>In metres. Pressure is head minus elevation, so an elevation error becomes a pressure error of the same size.</tr><tr><td>Demand<td>In L/s, m³/h or m³/d. Without it, enter the total demand and the app shares it out by pipe length.</tr><tr><td>Total head<td>Water surface elevation at the source, or elevation plus pressure at a pumping station outlet, in metres. The default is 50 m. Always replace it with the real value.</tr></table></div>
+<h3>Coordinates</h3><p>Geographic and projected coordinates both work, but all layers must use the same kind. Projected coordinates must be in metres.</p>
+<h2 id="data">4. Data: loading and filtering</h2>
+<figure class="half"><img src="manual/en/data.jpg" alt="Data page"><figcaption>Data page</figcaption></figure>
+<h3>Check the field mapping first</h3><p>The app guesses which column holds the diameter, material and so on from the column names. Open “Field mapping” under each layer and correct any wrong guess. Values such as <code>DN200</code> are understood.</p>
+<h3>Leave out pipes that are not in use</h3><ul><li><b>Filter by field</b>: choose the status field and clear values such as “Abandoned”. Common ones are cleared for you.</li><li><b>Ignore small pipes</b>: enter a diameter. Smaller pipes are left out. Service pipes are numerous and have little effect on mains, so they can usually be ignored.</li></ul>
+<h3>Coordinate system</h3><p>A basemap needs a known coordinate system. Longitude and latitude need no setting, and a .prj file is used automatically. Otherwise choose a CGCS2000 zone if your data is Chinese. For other projections, add the .prj file. Calculations work without a coordinate system.</p>
+<h2 id="fix">5. Repair: checking the network</h2>
+<p>Start here after opening GIS data. The four figures are issues repaired automatically, issues to resolve, estimated values to verify, and the share of segments connected to a source. The closer that share is to 100%, the better.</p>
+<h3>Suggested order</h3><ol><li>Look at the connected share. If it is low, check the sources first, then the tolerance.</li><li>Resolve the red items.</li><li>Verify the orange estimates, especially large pipes and sources.</li><li>Spot-check a few green repairs to confirm that nothing was joined wrongly.</li></ol>
+<h3>Snapping tolerance</h3><p>Endpoints closer than the tolerance count as one point. The default is 0.3 m. If it is too small, gaps stay open. If it is too large, separate parallel pipes are joined. Start at 0.3 m, increase it step by step towards 1 m, and stop when the connected share no longer improves.</p>
+<h3>What each issue means</h3>
+<div class="t"><table><tr><th>Issue<th>What the app does<th>What you do</tr>
+<tr><td>Endpoints not joined<td>Joins endpoints within the tolerance into one node. A survey point takes priority for the position.<td>Spot-check. Clear “Repair” if they should not connect.</tr>
+<tr><td>Unsplit tee<td>A branch meets the middle of a main that is not split there. The main is split and joined.<td>Spot-check.</tr>
+<tr><td>Very short pipe<td>Removes pipes with almost no length left after joining.<td>Nothing.</tr>
+<tr><td>Duplicate pipe<td>Keeps one of two pipes with almost the same position and length, and fills in missing attributes.<td>Clear “Repair” if there really are two parallel pipes.</tr>
+<tr><td>Crossing without node<td>Not connected by default, because one pipe may pass over the other.<td>Check the as-built drawings. Tick “Connect” if they join.</tr>
+<tr><td>Closed loop<td>Adds a node in the middle of a pipe that starts and ends at the same point.<td>Nothing.</tr>
+<tr><td>Diameter unit<td>Values from 0.015 to 3 are read as metres and converted to millimetres.<td>Verify. You can edit the value.</tr>
+<tr><td>Missing diameter<td>Uses the diameter of connected pipes, the smaller one if both ends have a value. Zero and values outside 15 to 4000 mm also count as missing.<td>Verify and enter real values, mains first.</tr>
+<tr><td>Missing material<td>Uses C = 120.<td>Add it to the source data if known.</tr>
+<tr><td>Missing elevation<td>Interpolates from the 6 nearest points, weighted by distance. An elevation of 0 counts as missing where most points are above 10 m.<td>Verify in hilly areas. With no elevation at all, 0 m is used and pressures are only relative.</tr>
+<tr><td>Not connected<td>Leaves out pipes that do not reach a source and shows the distance to the main network.<td>Check the location. The gap may exceed the tolerance, or it may be a separate supply zone.</tr>
+<tr><td>Isolated point<td>Leaves out points with no pipe nearby.<td>Check whether a pipe is missing.</tr>
+<tr><td>Water source<td>Uses 50 m if the total head is missing.<td>Enter the real value. It sets the pressure level of the whole network.</tr></table></div>
+<p>After selecting one kind of issue, you can repair all or none of that type at once. The screen shows the first 200 items. The full list is available under “Export”.</p>
+<h3>If no source is found</h3><p>Click the node at the treatment plant or reservoir, enter the total head and choose “Set as source”. You can set several. To undo, click the node again and choose “Remove source”.</p>
+<h3>Before and after</h3><p>Switch between “Source data” and “Model” at the top left of the map. The source data never changes. Repairs only affect the model.</p>
+<h2 id="calc">6. Simulate: pressure through the day</h2>
+<p>Calculation is automatic. It runs again after every change.</p>
+<div class="t"><table><tr><th>Figure<th>Meaning</tr><tr><td>Demand<td>The water that all users want at this time.</tr><tr><td>Unmet demand<td>The part that cannot be supplied because of low pressure or an outage.</tr><tr><td>Lowest pressure<td>The lowest pressure at any demand node. 10 m is about 0.1 MPa or 1 bar.</tr><tr><td>Nodes below the limit<td>The number of nodes under the required pressure.</tr></table></div>
+<h3>Settings</h3>
+<div class="t"><table><tr><th>Setting<th>How to fill it in</tr><tr><td>Average total demand<td>Shown only if the data has no demand. Enter the daily average, not the peak. For example, 8,640 m³ per day is 100 L/s.</tr><tr><td>Required pressure<td>Default 28 m, typical for a six-storey building in China. Use your local standard. It affects colours and counts, not the hydraulics.</tr><tr><td>Pressure for full supply<td>Default 10 m. Below it, users get only part of their demand. It affects the results.</tr><tr><td>Simulate 24 hours<td>On by default. Off calculates a single average moment.</tr><tr><td>Hourly demand factors<td>24 numbers for hours 0 to 23, averaging 1. The default curve is only typical. Replace it with measurements.</tr></table></div>
+<p>For .inp models, the duration, patterns and controls come from the file.</p>
+<h3>Reading the results</h3><ul><li>Look at low pressure at the peak first, then at night. Night pressure is the highest, and too much pressure increases leaks and bursts.</li><li>Colour the map by velocity. High velocity means high head loss and may mark a bottleneck. Very low velocity means water may stagnate.</li><li>Use the supply path profile on low-pressure nodes to see whether the pipe or the terrain is the cause.</li></ul>
+<h2 id="plan">7. Scenario: closing and resizing pipes</h2>
+<p>A scenario is a set of changes to the existing network. The existing network itself stays the same, so you can experiment freely.</p>
+<figure><img src="manual/en/plan.jpg" alt="Scenario page after closing a pipe"><figcaption>Closing the pipe to the village in the north-west leaves 118 nodes without water. Worse figures are red.</figcaption></figure>
+<ul><li><b>Close a pipe</b>: click it and choose “Close this pipe” to simulate a burst or maintenance.</li><li><b>Change a diameter</b>: enter the new value in the same card, from 10 to 4000 mm.</li><li><b>Demand multiplier</b>: 1.2 raises all demand by 20%, for example to study growth.</li></ul>
+<p>Changes are listed under “Changes”, where each one can be removed.</p>
+<h3>Comparing scenarios</h3><ol><li>Click “New” for an empty scenario, or “Copy” to continue from the current one.</li><li>Give it a clear name, such as “DN200 to DN300”.</li><li>With two or more scenarios, click “Calculate and compare all scenarios”. The table compares them at peak demand.</li></ol>
+<p>Once there is a change, the map can show “Pressure change”.</p>
+<h3>Example: planning maintenance</h3><ol><li>Create a scenario named “Maintenance”.</li><li>Close the pipe. If the real valves also shut off neighbouring segments, close those too.</li><li>Check “Nodes without water” and “Unmet demand”.</li><li>Drag the timeline to find the time with the least impact.</li></ol>
+<h2 id="risk">8. Analysis: failure, fire flow, water age</h2>
+<p>All three analyses start from the current scenario. If it has no changes, that is the existing network. Changing the model clears earlier results.</p>
+<h3>Pipe failure analysis</h3>
+<figure><img src="manual/en/critical.jpg" alt="Pipe failure results"><figcaption>The redder the pipe, the more supply is lost when it closes.</figcaption></figure>
+<p>The app closes pipes one at a time at peak demand, records the added unmet demand and low-pressure nodes, and ranks them. The top ones deserve priority for inspection, replacement or a second connection.</p>
+<ul><li>By default it analyses the 300 segments with the largest flows. You can raise this. You can also stop early and keep what is done.</li><li>The table shows the top 15. Export the CSV for all.</li><li>It assumes that each segment can be closed on its own. With widely spaced valves, the real outage is larger.</li></ul>
+<h3>Fire flow check</h3>
+<figure><img src="manual/en/fire.jpg" alt="Fire flow results"><figcaption>Red and orange nodes cannot deliver the required fire flow.</figcaption></figure>
+<p>At peak demand, the app draws the fire flow at each node in turn, checks the remaining pressure and searches for the largest flow the node can deliver.</p>
+<div class="t"><table><tr><th>Setting<th>Default<th>Notes</tr><tr><td>Fire flow<td>15 L/s<td>Set it according to your code and building type.</tr><tr><td>Minimum residual pressure<td>10 m<td>The pressure that must remain while drawing water.</tr><tr><td>Only pipes of at least<td>100 mm<td>Hydrants are rarely connected to small pipes.</tr><tr><td>Check at most<td>300 nodes<td>Beyond this, nodes are sampled evenly. An unchecked node has not passed.</tr></table></div>
+<p>Only one node draws water at a time. Several fires at once and losses in the hydrant itself are not considered.</p>
+<h3>Water age</h3>
+<figure><img src="manual/en/age.jpg" alt="Water age results"><figcaption>The redder the node, the longer water has been in the network.</figcaption></figure>
+<p>Water age is the time water takes to travel from the source. Older water has less chlorine and a higher quality risk. The app simulates at least 72 hours and averages the last 24. High values are typical at dead ends, small branches and near tanks. At dead ends without demand, the value approaches the simulated time. This means that the water hardly moves, not that the figure is exact.</p>
+<h2 id="map">9. Map and basemaps</h2>
+<figure><img src="manual/en/layers.jpg" alt="Basemap panel"><figcaption>Click the first button at the right of the map to choose a basemap.</figcaption></figure>
+<div class="t"><table><tr><th>Basemap<th>Detail and coverage<th>Key</tr><tr><td>Aerial<td>About 0.5 m, shows houses and roads. Only for the Turangi sample.<td>Not needed</tr><tr><td>Satellite<td>Worldwide, about 10 m. Suits large areas, not streets.<td>Not needed</tr><tr><td>Esri imagery<td>Worldwide, high resolution.<td>Free allowance after registration</tr><tr><td>Tianditu, Tianditu imagery<td>China, with Chinese labels.<td>Free on request</tr><tr><td>Dark, Light, Streets<td>Worldwide vector maps. Dark and Light make results stand out.<td>Not needed</tr><tr><td>Custom<td>Your own tile service.<td>Depends on the service</tr><tr><td>None<td>No internet use, only the network.<td>Not needed</tr></table></div>
+<p>For Esri imagery, create a key on ArcGIS Location Platform, choose “Esri imagery”, paste the key and press Enter. Keys are kept only in your browser and are not written to project files. Do not share them.</p>
+<h3>Custom basemap</h3><p>Enter an address such as <code>https://example.com/tiles/{z}/{x}/{y}.png</code>. It must start with https and use Web Mercator (EPSG:3857), and the server must allow cross-origin access. Make sure you have the right to use the map.</p>
+<h3>Theme, sidebar colour and language</h3><p>Click “Display” at the bottom of the sidebar. The app remembers your choices. The light theme usually works better for projectors and printed screenshots. Reports are always light. Changing the language reloads the page, and your project is saved first.</p>
+<h2 id="out">10. Reports, exports and saving</h2>
+<p>Click “Export” at the top right.</p>
+<h3>Analysis report</h3>
+<figure class="half"><img src="manual/en/export.jpg" alt="Report settings"><figcaption>Report settings</figcaption></figure>
+<ol><li>Run the analyses you need. The report only includes analyses that have been run.</li><li>Open “Report settings” and fill in the title, client, project number, author and date. Empty items are left out.</li><li>Enter your organization and choose a logo (PNG or JPG). They are kept on this computer and used in all projects.</li><li>Write the main findings under “Notes and conclusions”. They appear at the start.</li><li>Under “Sections”, clear what you do not need.</li><li>Click “Preview report”, then “Print / save as PDF”. “Download web file” gives you a file to send.</li></ol>
+<p>The report uses the current interface language. Assumptions and limits always stay at the end, so that readers do not misuse the results.</p>
+<h3>Other files</h3>
+<div class="t"><table><tr><th>File<th>Content</tr><tr><td>EPANET model .inp<td>The existing network, with the original coordinates.</tr><tr><td>Scenario model .inp<td>With closed pipes, new diameters and the demand multiplier. Shown when the scenario has changes.</tr><tr><td>Pipe results GeoJSON<td>Flow and velocity at the current time, for QGIS and similar.</tr><tr><td>Node results CSV<td>Pressure at the current time and the daily minimum, for Excel.</tr><tr><td>Failure and fire flow CSV<td>Shown after the analysis has been run.</tr><tr><td>Issue list CSV<td>Location, status and adopted value of every issue, for field checks.</tr></table></div>
+<h3>Saving projects</h3><ul><li>Projects are saved automatically in this browser. You can keep several, and they survive reloading or closing the page.</li><li>Click the project name and choose “Download project file” to get a .json file with data, settings and scenarios. A colleague can open it with “New project”.</li><li>Choose “Make a copy” before a large change.</li></ul>
+<p class="note">Projects exist only in this browser on this computer. Clearing browser data deletes them. Download project files to back up important work. Project files contain network data, so follow your organization's confidentiality rules when sending them.</p>
+<h2 id="keys">11. Shortcuts</h2>
+<div class="t"><table><tr><td>Ctrl+Z<td>Undo, up to 100 steps</tr><tr><td>Ctrl+Y<td>Redo, also Ctrl+Shift+Z</tr><tr><td>Ctrl+K<td>Search by ID</tr><tr><td>Space<td>Play or pause the timeline</tr><tr><td>← →<td>Previous or next time step</tr><tr><td>Esc<td>Clear the selection and close panels</tr><tr><td>Mouse wheel<td>Zoom</tr><tr><td>Drag<td>Move the map</tr></table></div>
+<h2 id="faq">12. Common questions</h2>
+<h3>Is my network data uploaded?</h3><p>No. Reading, repair and calculation happen on your computer. Only when a basemap is shown does the browser request images of that area, so the map service can tell which area you are viewing. If that is not acceptable, set the basemap to “None”.</p>
+<h3>Can I use it offline?</h3><p>Yes, but without basemaps. While online, save the app page to your computer as “HTML only”, then open the saved file.</p>
+<h3>Diameters are missing or text is garbled</h3><p>Check that the .dbf file was selected too. UTF-8 and GBK are recognized. For other encodings, save the file as UTF-8 in GIS software.</p>
+<h3>The layers mix coordinate systems</h3><p>One layer uses longitude and latitude and another uses projected coordinates. Convert them to one system first.</p>
+<h3>Few segments are connected</h3><p>Check in this order: the sources, the tolerance, whether a filter removed a main, and whether the data contains several separate supply zones.</p>
+<h3>Pressure is too high or too low everywhere</h3><p>The total head of the source is probably wrong. It is measured from sea level, not from the outlet. For ground at 20 m and an outlet pressure of 40 m, enter 60 m.</p>
+<h3>Demand is 0</h3><p>The data has no demand. Enter the average total demand under “Simulate”.</p>
+<h3>The lowest pressure is negative</h3><p>Pressure there is below atmospheric. The ground may be too high, a pipe too small or a setting wrong. Nodes on the suction side of a pump can also show small negative values, as in Net3 at peak demand.</p>
+<h3>The calculation did not fully converge</h3><p>The results are not reliable. Check your latest changes first, usually diameters or heads.</p>
+<h3>The basemap does not appear</h3><p>Check the network and the coordinate system. Some offices block outside maps. Try another basemap or an internal tile service.</p>
+<h3>Large networks are slow</h3><p>Ignore small pipes under “Data”, or analyse fewer segments.</p>
+<h2 id="method">13. Calculation methods</h2>
+<p class="mute">For engineers who need to review the results.</p>
+<ul><li><b>Engine</b>: EPANET, called through epanet-js 0.9.0.</li><li><b>Head loss</b>: Hazen-Williams for models built from GIS data. INP models use the setting in the file.</li><li><b>Supply at low pressure</b>: pressure-driven demand. No supply at zero pressure, full supply at the “pressure for full supply”, and a square-root relation in between.</li><li><b>Outages</b>: nodes cut off from all sources and tanks are set to zero pressure, and all their demand counts as unmet.</li><li><b>Failure analysis</b>: steady state at peak demand. Candidates are taken in order of flow and ranked by added unmet demand.</li><li><b>Fire flow</b>: steady state at peak demand with full user demand. The available flow is found by iteration and rounded to the safe side.</li><li><b>Water age</b>: at least 72 hours, averaged hourly over the last 24, with full user demand.</li><li><b>Long simulations</b>: beyond 7 days, results are shown at wider intervals. The calculation is unchanged.</li></ul>
+<h3>Default roughness factor C</h3>
+<div class="t"><table><tr><th>Material<th>C</tr><tr><td>PE, PVC, PPR and other plastics<td>145</tr><tr><td>Ductile iron<td>130</tr><tr><td>Asbestos cement<td>130</tr><tr><td>Steel, galvanized steel, concrete<td>120</tr><tr><td>Grey cast iron<td>100</tr><tr><td>Other or unknown<td>120</tr></table></div>
+<p>These are typical values and ignore pipe age. Old pipes with deposits can be much lower. To change them, export the .inp, edit it in EPANET and open it again.</p>
+<h2 id="limits">14. Scope and limits</h2>
+<p class="note">A model that has not been calibrated against measured pressure and flow only suits preliminary analysis and comparing options. Do not use it directly for design, operation or fire safety approval.</p>
+<ul><li>Models built from GIS data have no pumps, valves or tanks. Add them in EPANET and open the .inp.</li><li>Sharing demand by pipe length is only an approximation. With meter data, assign demand to nodes first.</li><li>The failure analysis ignores real valve positions and does not replace an isolation plan.</li><li>Water hammer, chlorine decay and leakage are not calculated.</li><li>Only pressurized water supply networks are supported, not sewers or storm drains.</li></ul>
+<h3>Making a model more reliable</h3><ol><li>Verify source heads and total demand. They matter most.</li><li>Verify the diameters and connections of all large pipes.</li><li>Measure pressure for a day at a few representative places.</li><li>Compare measured and calculated values, and adjust C, demand and valve states until the error is acceptable.</li></ol>
+<h2 id="words">15. Glossary</h2>
+<div class="t"><table><tr><td>GIS<td>Geographic information system. Here, the digital map of the network with its attributes.</tr><tr><td>EPANET<td>Free network calculation software developed by the US Environmental Protection Agency and widely used in the industry.</tr><tr><td>INP<td>The EPANET model file, supported by many hydraulic programs.</tr><tr><td>Node, segment<td>The parts of a model. A segment is the pipe between two nodes. One GIS pipe may become several segments, numbered -1, -2 and so on.</tr><tr><td>Total head<td>Elevation of the water plus its pressure, in metres. Water flows from high head to low head.</tr><tr><td>Pressure (m)<td>Pressure as a height of water. 10 m is about 0.1 MPa.</tr><tr><td>L/s<td>Litres per second. 1 L/s is 86.4 m³ per day.</tr><tr><td>DN<td>Nominal diameter in millimetres.</tr><tr><td>C factor<td>Hazen-Williams roughness. A higher value means a smoother pipe and less head loss.</tr><tr><td>Residual pressure<td>The pressure left at a hydrant while water is drawn.</tr><tr><td>Key<td>A code from a map provider that identifies who is using the map.</tr></table></div>
+<h2 id="source">16. Data sources</h2>
+<ul><li>Turangi water pipes: <a href="https://www.arcgis.com/home/item.html?id=0845aaa0661e49fe9f126ed63505b111">Taupō District Council</a>, CC BY 4.0, modified. Reservoir head and demand are assumed.</li><li>Turangi aerial photos: <a href="https://data.linz.govt.nz/">LINZ Data Service</a>, Waikato 0.2m Rural Aerial Photos (2025-2026), draft, licensed by CoLAB, CC BY 4.0, resampled and tiled.</li><li>Elevation: Copernicus DEM GLO-90.</li><li>Satellite basemap: <a href="https://s2maps.eu">Sentinel-2 cloudless</a> by EOX, contains modified Copernicus Sentinel data 2016 and 2017, CC BY 4.0.</li><li>Vector basemaps: OpenFreeMap, OpenMapTiles, OpenStreetMap.</li><li>Net3: EPANET example, US Environmental Protection Agency.</li></ul>
+</main></div></body></html>
