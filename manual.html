@@ -1,34 +1,74 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="favicon.svg"><title>Pipe Doctor 使用说明书</title>
-<style>
-:root{--bg:#0d1015;--panel:#151920;--ink:#dde2ea;--head:#fff;--mute:#98a2b3;--line:#29303b;--accent:#76a7ff;--note:#3a2c0f;--notet:#ffdc98;--code:#262d38}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
-a{color:var(--accent)}h1,h2,h3{color:var(--head);line-height:1.4;text-wrap:balance}
-.wrap{display:grid;grid-template-columns:260px minmax(0,820px);gap:56px;max-width:1200px;margin:auto;padding:0 28px}
-nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 0;font-size:14px}nav b{display:block;color:var(--head);margin-bottom:10px;font-size:15px}
-nav a{display:block;color:var(--mute);text-decoration:none;padding:4px 0}nav a:hover{color:var(--accent)}
-main{padding:44px 0 90px}h1{font-size:34px;margin:0 0 6px}h2{font-size:25px;margin:64px 0 14px;padding-top:22px;border-top:1px solid var(--line)}h3{font-size:18px;margin:32px 0 6px}
-p{margin:10px 0}li{margin:5px 0}.mute{color:var(--mute);font-size:14px}
-figure{margin:20px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}figcaption{color:var(--mute);font-size:14px;margin-top:6px}
-.cover{display:none}.half{max-width:380px}.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65;margin:12px 0}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:400}td:first-child{color:var(--head);min-width:7em}
-.note{background:var(--note);color:var(--notet);border-radius:8px;padding:12px 16px}code,kbd{background:var(--code);border-radius:4px;padding:1px 6px;font:14px Consolas,monospace}
-@media(max-width:900px){.wrap{display:block;padding:0 18px}nav{position:static;max-height:none;padding:22px 0 0}main{padding-top:22px}h1{font-size:27px}h2{font-size:22px}}
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>(function(){var t='dark';try{if(localStorage.getItem('theme')==='light')t='light'}catch(e){}document.documentElement.dataset.theme=t;addEventListener('storage',function(e){if(e.key==='theme')document.documentElement.dataset.theme=e.newValue==='light'?'light':'dark'})})()</script>
+<link rel="icon" href="favicon.svg"><title>Pipe Doctor 使用说明书</title><style>:root{color-scheme:dark;--bg:#0d1015;--panel:#151920;--soft:#1c222c;--ink:#dde2ea;--head:#fff;--mute:#9da7b7;--line:#29303b;--accent:#76a7ff;--btn:#2f6bea;--btnh:#4680f8;--note:#3a2c0f;--notet:#ffdc98;--code:#262d38;--bad:#ff7a68;--ok:#5ccf93;--warn:#f0b04a;--water:#1d3a70;--earth:#3b3226;--shade:0 24px 70px #000a}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--panel:#f5f7fa;--soft:#e9eef6;--ink:#252d3a;--head:#111827;--mute:#566072;--line:#d9dfe8;--accent:#1f5fdc;--btn:#1f5fdc;--btnh:#174fbd;--note:#fdf1dc;--notet:#6d4000;--code:#edf1f6;--bad:#c03325;--ok:#237a4c;--warn:#a86200;--water:#cfe0ff;--earth:#e9dfcf;--shade:0 20px 60px #1a253a33}
+:root:not([data-theme=light]) .im-l,:root[data-theme=light] .im-d{display:none!important}
+.tt{font:inherit;font-size:14px;color:inherit;background:none;border:1px solid var(--line);border-radius:7px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}.tt:hover{border-color:var(--accent)}.tt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}:root:not([data-theme=light]) .tt .to-d,:root[data-theme=light] .tt .to-l{display:none}.tt span{display:inline-flex;gap:7px;align-items:center}
+.dia{overflow-x:auto}.dia svg{display:block;width:100%;min-width:660px;height:auto;font:15px "Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}.dia text{fill:var(--ink)}.dia .m{fill:var(--mute);font-size:13.5px}.dia .h{fill:var(--head);font-weight:650;font-size:16px}.dia .c{text-anchor:middle}.dia .e{text-anchor:end}.dia .b{fill:var(--panel);stroke:var(--line)}.dia .l{fill:none;stroke:var(--mute);stroke-width:1.6}.dia .p{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.dia .n{fill:var(--bg);stroke:var(--accent);stroke-width:2.5}.dia .x{stroke:var(--bad)}.dia .xt{fill:var(--bad)}.dia .at{fill:var(--accent)}@media screen and (max-width:700px){.dia:after{content:'左右滑动查看全图';position:sticky;left:0;display:block;color:var(--mute);font-size:13px;margin-top:6px}:root:lang(en) .dia:after{content:'Swipe sideways to see the whole figure'}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}a{color:var(--accent)}h1,h2,h3{color:var(--head);line-height:1.4;text-wrap:balance}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:5px}
+header{position:sticky;top:0;z-index:5;height:60px;display:flex;align-items:center;gap:20px;padding:0 max(24px,calc(50vw - 650px));background:var(--bg);border-bottom:1px solid var(--line);font-size:15px}header a{color:var(--ink);text-decoration:none;white-space:nowrap}header a:hover{color:var(--accent)}header .logo{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--head);margin-right:auto}
+.wrap{display:grid;grid-template-columns:250px minmax(0,900px);gap:64px;max-width:1300px;margin:auto;padding:0 24px}
+nav{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:30px 0;font-size:14px;line-height:1.6}nav b{display:block;color:var(--head);margin:20px 0 5px;font-size:14px}nav b:first-of-type{margin-top:0}nav a{display:block;color:var(--mute);text-decoration:none;padding:4px 0 4px 12px;border-left:2px solid var(--line)}nav a:hover{color:var(--accent)}nav a.on{color:var(--accent);border-color:var(--accent)}nav .sub{padding-left:26px;font-size:13px;display:none}nav .open .sub{display:block}nav summary{display:none}
+main{padding:44px 0 100px}h1{font-size:38px;margin:0 0 6px}.part{color:var(--mute);font-size:15px;margin:92px 0 -46px;padding-top:26px;border-top:2px solid var(--head)}h2{font-size:28px;margin:72px 0 14px}h3{font-size:19px;margin:36px 0 6px}p{margin:10px 0}li{margin:6px 0}.mute{color:var(--mute);font-size:14.5px}
+figure{margin:24px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}figcaption{color:var(--mute);font-size:14px;margin-top:8px}.dia{margin:26px 0}.half{max-width:390px}.cover{display:none}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;margin:14px 0}th,td{text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500;font-size:14px;white-space:nowrap}td:first-child{color:var(--head);min-width:7.5em}.nums th,.nums td{padding-right:10px;min-width:0!important;font-variant-numeric:tabular-nums}
+.note{background:var(--note);color:var(--notet);border-radius:8px;padding:12px 16px}.eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:13px 18px;font-size:17px;color:var(--head);overflow-x:auto}.quote{border:1px solid var(--line);border-radius:8px;padding:14px 20px;background:var(--panel)}.check{list-style:none;padding:0}.check li{padding-left:28px;position:relative}.check li:before{content:"";position:absolute;left:0;top:.42em;width:14px;height:14px;border:1.500px solid var(--mute);border-radius:3px}code,kbd{background:var(--code);border-radius:4px;padding:1px 6px;font:14px Consolas,monospace}
+@media screen and (max-width:960px){.wrap{display:block;padding:0 18px}nav{position:static;max-height:none;padding:16px 0 0}nav:not(.show)>*:not(.menu){display:none!important}nav .menu{display:block}main{padding-top:22px}h1{font-size:29px}h2{font-size:24px}header{gap:12px;padding:0 16px}header .hide{display:none}}
+@media screen and (min-width:961px){.menu{display:none!important}}.menu{width:100%;text-align:left;font:inherit;color:var(--head);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:9px 14px;cursor:pointer}
 @page{size:A4;margin:16mm 15mm}
-@media print{:root{--bg:#fff;--panel:#fff;--ink:#1c222c;--head:#111827;--mute:#566072;--line:#d0d6e0;--accent:#1f5fdc;--note:#fdf1dc;--notet:#6d4000;--code:#edf2f4}
-body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:none}nav{position:static;max-height:none;overflow:visible;columns:2;padding:0 0 10px;font-size:10pt}nav b{column-span:all}main{padding:0}h1{font-size:23pt}h2{font-size:16pt;margin-top:26pt;break-after:avoid}h3{font-size:12pt;break-after:avoid;margin-top:16pt}figure,tr,.note{break-inside:avoid}table{font-size:9.5pt}.half{max-width:300px}.web,h1{display:none}.cover{display:block;column-span:all;font-size:23pt;font-weight:700;color:var(--head);line-height:1.4;margin-bottom:14pt}tr:first-child{break-after:avoid}}
-</style></head><body><div class="wrap">
-<nav><div class="cover">Pipe Doctor<br>使用说明书</div><b>目录</b>
-<a href="#start">1. 五分钟上手</a><a href="#screen">2. 认识界面</a><a href="#prepare">3. 准备数据</a><a href="#data">4. 数据：读入与筛选</a><a href="#fix">5. 修复：检查管网</a><a href="#calc">6. 计算：看全天压力</a><a href="#plan">7. 方案：关管与改管径</a><a href="#risk">8. 分析：失效、消防、水龄</a><a href="#map">9. 地图与底图</a><a href="#out">10. 导出与保存</a><a href="#keys">11. 快捷键</a><a href="#faq">12. 常见问题</a><a href="#method">13. 计算方法</a><a href="#limits">14. 适用范围与局限</a><a href="#words">15. 名词解释</a><a href="#source">16. 数据来源</a>
-</nav><main>
-<h1>Pipe Doctor<br>使用说明书</h1>
-<p class="mute">对应 2026 年 12 月版<span class="web">　<a href="app/?lang=zh">打开软件</a>　<a href="manual.pdf">下载 PDF</a>　<a href="manual-en.html">English</a></span></p>
+@media print{:root,:root[data-theme]{color-scheme:light;--bg:#fff;--panel:#f6f8fb;--ink:#1c222c;--head:#111827;--mute:#566072;--line:#d0d6e0;--accent:#1f5fdc;--note:#fdf1dc;--notet:#6d4000;--code:#edf2f4;--water:#cfe0ff;--earth:#e9dfcf;--bad:#c03325}
+body{font-size:10.5pt;line-height:1.7}header,.menu,.web,h1{display:none!important}.wrap{display:block;padding:0;max-width:none}nav,nav:not(.show)>*{display:block!important}nav{position:static;max-height:none;overflow:visible;columns:2;padding:0;font-size:10pt}nav .sub,nav .menu{display:none!important}nav a{border:0;padding-left:0}nav .cover{display:block!important;column-span:all;font-size:26pt;font-weight:700;color:var(--head);line-height:1.35;margin:30pt 0 24pt}main{padding:0}.part{break-before:page;margin:0 0 -14pt;padding-top:8pt}h2{font-size:17pt;margin-top:26pt;break-after:avoid}h3{font-size:12pt;break-after:avoid;margin-top:15pt}figure,tr,.note,.dia,.eq,.quote{break-inside:avoid}table{font-size:9.5pt}.half{max-width:300px}.dia svg{min-width:0}tr:first-child{break-after:avoid}}</style></head><body>
+<header><a class="logo" href="./"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2f6bea"/><path d="M8 22V13h8v9h8" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="13" r="3.2" fill="#fff"/></svg>Pipe Doctor</a><a class="hide" href="./">产品介绍</a><a class="hide" href="app/?lang=zh">打开软件</a><a href="manual.pdf">下载 PDF</a><a href="manual-en.html">English</a><button class="tt" type="button" onclick="var r=document.documentElement,t=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}"><span class="to-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M5 19l1.500-1.500M17.500 6.500 19 5"/></svg>浅色</span><span class="to-d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg>深色</span></button></header>
+<div class="wrap"><nav aria-label="目录"><div class="cover">Pipe Doctor<br>使用说明书</div><button class="menu" type="button" onclick="this.parentNode.classList.toggle('show')">目录</button><b>入门</b><div data-c="model"><a href="#model">1. 水力模型基础</a><a class="sub" href="#model-1">什么是水力模型</a><a class="sub" href="#model-2">模型由什么组成</a><a class="sub" href="#model-3">水压从哪里来</a><a class="sub" href="#model-4">管径为什么这么重要</a><a class="sub" href="#model-5">为什么需要水力模型</a><a class="sub" href="#model-6">模型能信到什么程度</a></div><div data-c="start"><a href="#start">2. 五分钟上手</a><a class="sub" href="#start-1">首页</a><a class="sub" href="#start-2">三个示例的用途</a></div><div data-c="screen"><a href="#screen">3. 认识界面</a><a class="sub" href="#screen-1">地图上的符号</a><a class="sub" href="#screen-2">点选管段或节点</a><a class="sub" href="#screen-3">供水路径和剖面</a></div><b>操作</b><div data-c="prepare"><a href="#prepare">4. 准备数据</a><a class="sub" href="#prepare-1">支持的文件</a><a class="sub" href="#prepare-2">需要哪些图层</a><a class="sub" href="#prepare-3">坐标</a><a class="sub" href="#prepare-4">打开之前的检查清单</a><a class="sub" href="#prepare-5">怎样得到水源的总水头</a><a class="sub" href="#prepare-6">怎样估算平均总用水量</a><a class="sub" href="#prepare-7">从 CAD 或 QGIS 准备数据</a></div><div data-c="data"><a href="#data">5. 数据：读入与筛选</a><a class="sub" href="#data-1">先核对字段对应关系</a><a class="sub" href="#data-2">排除不参与计算的管线</a><a class="sub" href="#data-3">坐标系</a></div><div data-c="fix"><a href="#fix">6. 修复：检查管网</a><a class="sub" href="#fix-1">建议的处理顺序</a><a class="sub" href="#fix-2">连接容差</a><a class="sub" href="#fix-3">每种问题的含义</a><a class="sub" href="#fix-4">没有识别到水源时</a><a class="sub" href="#fix-5">查看修复前后的区别</a></div><div data-c="calc"><a href="#calc">7. 计算：看全天压力</a><a class="sub" href="#calc-1">四个主要数字</a><a class="sub" href="#calc-2">计算条件</a><a class="sub" href="#calc-3">怎样看结果</a><a class="sub" href="#calc-4">判读参考</a><a class="sub" href="#calc-5">结果看起来不对时，先查什么</a></div><div data-c="plan"><a href="#plan">8. 方案：关管与改管径</a><a class="sub" href="#plan-1">可以做的改动</a><a class="sub" href="#plan-2">比较多个方案</a><a class="sub" href="#plan-3">例子：评估一次检修</a></div><div data-c="risk"><a href="#risk">9. 分析：失效、消防、水龄</a><a class="sub" href="#risk-1">逐管失效分析</a><a class="sub" href="#risk-2">消防流量校核</a><a class="sub" href="#risk-3">水龄</a></div><div data-c="map"><a href="#map">10. 地图与底图</a><a class="sub" href="#map-1">申请天地图密钥</a><a class="sub" href="#map-2">自定义底图</a><a class="sub" href="#map-3">主题、侧栏颜色和语言</a><a class="sub" href="#map-4">国内坐标偏移</a></div><div data-c="out"><a href="#out">11. 导出与保存</a><a class="sub" href="#out-1">分析报告</a><a class="sub" href="#out-2">其他文件</a><a class="sub" href="#out-3">保存项目</a></div><b>实例与校核</b><div data-c="case"><a href="#case">12. 完整实例：Turangi 镇</a><a class="sub" href="#case-1">第一步：了解任务</a><a class="sub" href="#case-2">第二步：筛选数据</a><a class="sub" href="#case-3">第三步：检查修复结果</a><a class="sub" href="#case-4">第四步：看全天压力</a><a class="sub" href="#case-5">第五步：找最关键的管段</a><a class="sub" href="#case-6">第六步：模拟一次停水</a><a class="sub" href="#case-7">第七步：写结论</a></div><div data-c="calibrate"><a href="#calibrate">13. 模型校核</a><a class="sub" href="#calibrate-1">步骤</a><a class="sub" href="#calibrate-2">根据偏差判断原因</a><a class="sub" href="#calibrate-3">误差多大算合格</a></div><b>参考</b><div data-c="trouble"><a href="#trouble">14. 故障排查</a></div><div data-c="faq"><a href="#faq">15. 常见问题</a><a class="sub" href="#faq-1">管网数据会上传到网上吗？</a><a class="sub" href="#faq-2">没有网络能用吗？</a><a class="sub" href="#faq-3">没学过水力学能用吗？</a><a class="sub" href="#faq-4">和 EPANET 有什么区别？</a><a class="sub" href="#faq-5">能处理多大的管网？</a><a class="sub" href="#faq-6">同一份数据，为什么结果和以前不一样？</a><a class="sub" href="#faq-7">可以修改某根管的 C 值吗？</a><a class="sub" href="#faq-8">怎样模拟新增用户？</a><a class="sub" href="#faq-9">可以模拟换水源或增加连通管吗？</a><a class="sub" href="#faq-10">怎样和同事一起做？</a><a class="sub" href="#faq-11">污水和雨水管网能用吗？</a><a class="sub" href="#faq-12">报告可以改成单位的格式吗？</a></div><div data-c="method"><a href="#method">16. 计算方法</a><a class="sub" href="#method-1">公式</a><a class="sub" href="#method-2">求解设置</a><a class="sub" href="#method-3">默认用水曲线</a><a class="sub" href="#method-4">粗糙系数 C 的默认值</a></div><div data-c="limits"><a href="#limits">17. 适用范围与局限</a><a class="sub" href="#limits-1">怎样让模型更可信</a></div><div data-c="words"><a href="#words">18. 名词解释</a></div><div data-c="keys"><a href="#keys">19. 快捷键</a></div><div data-c="source"><a href="#source">20. 数据来源</a></div></nav><main>
+<h1>Pipe Doctor 使用说明书</h1>
+<p class="mute">对应 2026 年 12 月版。<span class="web">点击截图可以看原图。</span></p>
 <p>Pipe Doctor 把供水管网的 GIS 数据变成可以计算的水力模型。GIS 数据通常只为画图和管理资产而建，管线之间常有几十厘米的缝隙，也常缺管径和高程，不能直接拿来算水压。软件会找出这些问题，能修的自动修，不能确定的列出来请你判断，然后用 EPANET 计算全天的水压和流量。</p>
 <p>有了模型，可以回答这样的问题：哪些地方水压不够？某根管爆了，哪里会停水？消火栓能不能出足够的水？换一根更粗的管有没有用？</p>
-<figure><img src="manual/calc.jpg" alt="计算页面，地图上按压力给节点着色"><figcaption>新西兰 Turangi 镇的真实管线。每个点是一个节点，颜色表示水压，红色低于要求。</figcaption></figure>
+<p>本说明书分四部分。没有接触过水力模型的读者，请从第 1 章读起。已经熟悉 EPANET 的读者，可以直接看“五分钟上手”，需要审查结果时再看“参考”部分。</p>
+<figure><a class="im-d" href="manual/dark/calc.webp" target="_blank"><img src="manual/dark/calc.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="计算页面，节点按压力着色"></a><a class="im-l" href="manual/light/calc.webp" target="_blank"><img src="manual/light/calc.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="计算页面，节点按压力着色"></a><figcaption>新西兰 Turangi 镇的真实管线。每个点是一个节点，颜色表示水压，红色低于要求。</figcaption></figure>
 
-<h2 id="start">1. 五分钟上手</h2>
+<div class="part">入门</div>
+
+<h2 id="model">1. 水力模型基础</h2>
+<h3 id="model-1">什么是水力模型</h3>
+<p>水力模型是管网的计算版本。它把管线、水源和用水点变成一组数字和方程，算出每个地点在每个时刻的水压，以及每段管里的流量。</p>
+<div class="dia"><svg viewBox="0 0 900 290" role="img" aria-label="水力模型的输入和输出"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--mute)"/></marker></defs><text x="10" y="26" class="m">需要告诉它</text><text x="640" y="26" class="m">它能算出</text><rect class="b" x="10" y="44" width="250" height="64" rx="6"/><text x="26" y="71" class="h">管线</text><text x="26" y="94" class="m">位置、长度、管径、管材</text><rect class="b" x="10" y="122" width="250" height="64" rx="6"/><text x="26" y="149" class="h">节点</text><text x="26" y="172" class="m">地面高程、用水量</text><rect class="b" x="10" y="200" width="250" height="64" rx="6"/><text x="26" y="227" class="h">水源</text><text x="26" y="250" class="m">水库水位或泵站出口水头</text><rect class="b" x="640" y="44" width="250" height="64" rx="6"/><text x="656" y="71" class="h">压力</text><text x="656" y="94" class="m">每个节点、每个小时</text><rect class="b" x="640" y="122" width="250" height="64" rx="6"/><text x="656" y="149" class="h">流量和流速</text><text x="656" y="172" class="m">每段管、水往哪边流</text><rect class="b" x="640" y="200" width="250" height="64" rx="6"/><text x="656" y="227" class="h">水龄</text><text x="656" y="250" class="m">水在管里停留多久</text><rect x="335" y="82" width="230" height="142" rx="6" fill="var(--btn)"/><text x="450" y="122" class="c" style="fill:#fff;font-weight:650;font-size:18px">水力模型</text><text x="450" y="154" class="c" style="fill:#fff">每个节点：流入等于流出</text><text x="450" y="180" class="c" style="fill:#fff">每段管：水流过就损失水头</text><text x="450" y="206" class="c" style="fill:#fff">由 EPANET 求解</text><path class="l" d="M268 153H327" marker-end="url(#ar)"/><path class="l" d="M573 153H630" marker-end="url(#ar)"/></svg></div>
+<p>它和 GIS 管线图的区别在于用途。GIS 记录管线在哪里、是什么材质；水力模型计算水怎样流动。所以，图上画得好看还不够，管线必须真正连通，管径、高程和水源也要齐全。</p>
+<h3 id="model-2">模型由什么组成</h3>
+<div class="t"><table><tr><th>元素<th>代表什么<th>需要的数据</tr>
+<tr><td>节点<td>管线的连接点，也是用水的地方<td>地面高程、用水量</tr>
+<tr><td>管段<td>两个节点之间的一段管<td>长度、内径、粗糙系数</tr>
+<tr><td>水源<td>水库、水厂出口。水头固定，供水量不限<td>总水头</tr>
+<tr><td>水箱<td>有容积，水位随进出水变化<td>底高程、直径、水位范围</tr>
+<tr><td>水泵、阀门<td>给水加压，或限制压力和流量<td>特性曲线、设定值</tr></table></div>
+<p>由 GIS 生成的模型只含前三种。后两种可以在 EPANET 中补充，再用本软件打开。</p>
+<h3 id="model-3">水压从哪里来</h3>
+<p>水从水头高的地方流向水头低的地方。水头是水面能升到的高度，从海平面算起，单位是米。用一个等式就能算出水压：</p>
+<p class="eq">压力（m）＝ 总水头 − 地面高程</p>
+<p>例如某处总水头 86 m，地面高程 50 m，水压就是 36 m，约 0.36 MPa。</p>
+<div class="dia"><svg viewBox="0 0 900 372" role="img" aria-label="水头线、地面高程与压力的关系"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--mute)"/></marker></defs><path d="M150 300C240 300 300 312 400 308S560 236 640 214 780 268 890 262V350H0V96H118V300z" fill="var(--earth)"/><path d="M28 96V60M118 96V60" class="l"/><rect x="28" y="70" width="90" height="26" fill="var(--water)"/><path d="M28 70H118" stroke="var(--accent)" stroke-width="2.5"/><text x="73" y="48" class="h c">水库</text><path d="M118 90 L150 300C240 300 300 312 400 308S560 236 640 214 780 268 890 262" fill="none" stroke="var(--mute)" stroke-width="4"/><path d="M118 70H890" class="l" stroke-dasharray="3 6"/><path d="M118 70L400 104 640 152 890 184" stroke="var(--accent)" stroke-width="3" fill="none"/><path class="l" d="M400 302V112" marker-end="url(#ar)" marker-start="url(#ar)"/><path class="l x" d="M640 208V160" marker-end="url(#ar)" marker-start="url(#ar)"/><path class="l" d="M860 78V172" marker-end="url(#ar)" marker-start="url(#ar)"/><circle class="n" cx="400" cy="308" r="7"/><circle class="n" cx="640" cy="214" r="7"/><text x="414" y="206" class="h">A 点压力高</text><text x="414" y="228" class="m">地势低，离水头线远</text><text x="650" y="300" class="xt c">B 点压力低：地势高</text><text x="850" y="124" class="e m">水头损失</text><text x="200" y="98" class="at c">水头线</text><text x="300" y="60" class="m c">水不流动时的水头</text><text x="250" y="336" class="m c">地面和管道</text></svg></div>
+<p>由此可以看出，低压有两种原因。一种是水头损失太大，要靠加大管径或减小流量解决。另一种是地势太高，换管用处不大，需要加压或改由更高的水源供水。分清原因，是用好模型的关键。</p>
+<h3 id="model-4">管径为什么这么重要</h3>
+<p>水头损失随流量和管径变化得很快。下表是 1000 m 长的球墨铸铁管（C＝130）输送 30 L/s 时的计算结果。</p>
+<div class="t"><table><tr><th>管径<th>流速<th>水头损失</tr><tr><td>DN200<td>0.95 m/s<td>4.98 m</tr><tr><td>DN250<td>0.61 m/s<td>1.68 m</tr><tr><td>DN300<td>0.42 m/s<td>0.69 m</tr></table></div>
+<p>管径从 200 mm 换成 300 mm，损失降到约七分之一。所以干管的管径填错，会让整片区域的结果出错；入户小管填错，影响只在局部。</p>
+<h3 id="model-5">为什么需要水力模型</h3>
+<div class="t"><table><tr><th>工作<th>模型能提供的依据</tr>
+<tr><td>处理低压投诉<td>判断原因是管径、流量还是地势</tr>
+<tr><td>安排检修停水<td>事先知道哪里会停水、哪里会降压，选影响最小的时段</tr>
+<tr><td>更换老旧管<td>把爆管后果和管龄放在一起排序</tr>
+<tr><td>接入新用户<td>检查用水增加后，周围的压力是否仍然达标</tr>
+<tr><td>校核消防供水<td>逐点估算可用流量</tr>
+<tr><td>降压控漏<td>找到夜间压力过高的片区</tr>
+<tr><td>制定应急预案<td>模拟水源中断或主干管爆裂</tr></table></div>
+<h3 id="model-6">模型能信到什么程度</h3>
+<div class="t"><table><tr><th>模型状态<th>可以用来<th>不能用来</tr>
+<tr><td>刚生成，参数多为推断<td>发现数据错误，看清供水格局，找明显的薄弱点<td>引用具体的压力数值</tr>
+<tr><td>主要参数已核实<td>比较方案的优劣，编制初步规划<td>施工图设计，消防验收</tr>
+<tr><td>经实测校核<td>支持设计、调度和降压方案<td>超出校核条件的情形，例如从未出现过的流量</tr></table></div>
+<p>怎样把模型从第一种状态推进到第三种，见“模型校核”一章。</p>
+
+<h2 id="start">2. 五分钟上手</h2>
 <p>不需要安装，也不需要注册。用电脑上的 Chrome 或 Edge 打开 <a href="https://pipe-doctor.github.io/app/?lang=zh">pipe-doctor.github.io/app</a>。手机也能看，但修改数据用电脑更方便。</p>
 <ol>
 <li>在首页点“打开示例项目”。软件读入约 4900 条管线，自动修复，并完成第一次计算。</li>
@@ -39,18 +79,18 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <li>点右上角的“导出”，再点“预览报告”。报告可以打印成 PDF。</li>
 </ol>
 <p>做错了可以按 <kbd>Ctrl+Z</kbd> 撤销。</p>
-<h3>首页</h3>
-<figure><img src="manual/home.jpg" alt="首页，列出我的项目和示例"><figcaption>首页列出保存在本机的项目和三个示例。</figcaption></figure>
+<h3 id="start-1">首页</h3>
+<figure><a class="im-d" href="manual/dark/home.webp" target="_blank"><img src="manual/dark/home.webp" width="2400" height="1800" loading="lazy" decoding="async" alt="首页，列出我的项目和示例"></a><a class="im-l" href="manual/light/home.webp" target="_blank"><img src="manual/light/home.webp" width="2400" height="1800" loading="lazy" decoding="async" alt="首页，列出我的项目和示例"></a><figcaption>首页列出保存在本机的项目和三个示例。</figcaption></figure>
 <ul><li>点“新建项目”，选择文件或把文件拖进来。</li><li>“我的项目”按最近修改排列，点一下就能接着做。鼠标移到项目上，右上角会出现删除按钮。</li><li>在项目里点左上角的标志或“全部项目”，可以回到首页。浏览器的后退按钮也有同样的作用，不会丢失内容。</li></ul>
-<h3>三个示例的用途</h3>
+<h3 id="start-2">三个示例的用途</h3>
 <div class="t"><table><tr><th>示例<th>适合用来</tr>
 <tr><td>真实城镇管网<td>看软件处理真实数据的效果。管线是当地公开的数据，水源水头和用水量是假设值，所以结果不代表当地的实际供水情况。</tr>
 <tr><td>练习管网<td>练习“修复”。这是虚构的 185 条管线，特意放入了断点、重复管、缺失管径等错误。</tr>
 <tr><td>EPANET 算例 Net3<td>看含水泵和水箱的模型。它是 EPANET 自带的算例，模拟 7 天。</tr></table></div>
 <p>示例可以随意修改。改动后，软件会自动把它存入“我的项目”，原来的示例保持不变。</p>
 
-<h2 id="screen">2. 认识界面</h2>
-<figure><img src="manual/fix.jpg" alt="修复页面全貌"><figcaption>左边是步骤和操作面板，右边是地图，底部是时间轴。</figcaption></figure>
+<h2 id="screen">3. 认识界面</h2>
+<figure><a class="im-d" href="manual/dark/fix.webp" target="_blank"><img src="manual/dark/fix.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="修复页面全貌"></a><a class="im-l" href="manual/light/fix.webp" target="_blank"><img src="manual/light/fix.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="修复页面全貌"></a><figcaption>左边是步骤和操作面板，右边是地图，底部是时间轴。</figcaption></figure>
 <div class="t"><table><tr><th>位置<th>作用</tr>
 <tr><td>左侧竖栏<td>五个步骤：数据、修复、计算、方案、分析。通常从上往下做，也可以随时跳转。再次点击当前步骤会收起操作面板，让地图更大。打开 .inp 模型时没有“修复”。最下面的“外观”可以改主题、侧栏颜色和语言。</tr>
 <tr><td>操作面板<td>当前步骤的设置和结果。</tr>
@@ -61,26 +101,28 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <tr><td>地图右侧按钮<td>从上到下：底图、放大、缩小、显示全部、显示数值、保存地图图片。</tr>
 <tr><td>右下角图例<td>各颜色的含义，以及每一类的数量。</tr>
 <tr><td>底部时间轴<td>拖动查看不同时刻。背景的起伏是总用水量，用水最多的时刻标有“高峰”。</tr></table></div>
-<h3>地图上的符号</h3>
+<h3 id="screen-1">地图上的符号</h3>
 <ul><li>圆点是节点，也就是管线的连接点或用水点。</li><li>方块是水源，杯形是水箱，写着“泵”和“阀”的圆是水泵和阀门。</li><li>线越粗，管径越大。箭头是水流方向，放大后更清楚。</li><li>红色虚线是关闭的管段。在“数据”和“修复”中，红色虚线还表示没有连通水源的管线。</li></ul>
-<h3>点选管段或节点</h3>
-<figure class="half"><img src="manual/detail.jpg" alt="节点详情卡片"><figcaption>节点卡片</figcaption></figure>
+<h3 id="screen-2">点选管段或节点</h3>
+<figure class="half"><a class="im-d" href="manual/dark/detail.webp" target="_blank"><img src="manual/dark/detail.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="节点详情卡片"></a><a class="im-l" href="manual/light/detail.webp" target="_blank"><img src="manual/light/detail.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="节点详情卡片"></a><figcaption>节点卡片</figcaption></figure>
 <p>点节点，会显示高程、用水量、水压和全天水压曲线。点管段，会显示管径、长度、管材、流量和流速。曲线图中如果有两条线，虚线是现状，实线是方案。</p>
 <p>按 <kbd>Esc</kbd> 或点卡片右上角的 × 关闭卡片。</p>
-<h3>供水路径和剖面</h3>
+<h3 id="screen-3">供水路径和剖面</h3>
 <p>在节点卡片中点“供水路径和剖面”，软件会沿当前时刻的水流逆向找到水源，在地图上标出这条路，并画出剖面图。</p>
-<figure><img src="manual/profile.jpg" alt="供水路径与水头剖面"><figcaption>上面的线是水头，下面的线是地面高程，两者的差就是水压。</figcaption></figure>
+<figure><a class="im-d" href="manual/dark/profile.webp" target="_blank"><img src="manual/dark/profile.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="供水路径与水头剖面"></a><a class="im-l" href="manual/light/profile.webp" target="_blank"><img src="manual/light/profile.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="供水路径与水头剖面"></a><figcaption>上面的线是水头，下面的线是地面高程，两者的差就是水压。</figcaption></figure>
 <p>水头线下降得特别陡的一段，水头损失大，往往是管径偏小或流量过大。地面突然升高的地方，则是地形使水压变低。用这张图可以区分低压的原因。</p>
 
-<h2 id="prepare">3. 准备数据</h2>
-<h3>支持的文件</h3>
+<div class="part">操作</div>
+
+<h2 id="prepare">4. 准备数据</h2>
+<h3 id="prepare-1">支持的文件</h3>
 <div class="t"><table><tr><th>格式<th>说明</tr>
 <tr><td>Shapefile<td>把 .shp、.dbf、.prj（和 .cpg，如果有）一起选中，或打包成一个 zip。只选 .shp 会丢失管径等属性。</tr>
 <tr><td>GeoJSON<td>.geojson 或 .json。</tr>
 <tr><td>EPANET 模型<td>.inp。文件中需要有节点坐标，即 <code>[COORDINATES]</code> 部分。</tr>
 <tr><td>项目文件<td>本软件保存的 .json，含数据和全部设置。</tr></table></div>
 <p>DWG 等 CAD 图不能直接读入。请先在 GIS 软件中转换为 Shapefile，并把管径等文字转成属性。</p>
-<h3>需要哪些图层</h3>
+<h3 id="prepare-2">需要哪些图层</h3>
 <p>管线图层必须有。节点或管点图层可以没有，但有了结果会更可靠，因为高程、水源和用水量通常记录在点上。可以一次选中多个图层。</p>
 <div class="t"><table><tr><th>管线属性<th>没有时怎样处理</tr>
 <tr><td>管径<td>按相连管线推断，都没有时取 200 mm，并列入需核实的清单。</tr>
@@ -91,26 +133,43 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <tr><td>高程<td>单位是米。水压等于水头减去高程，所以高程误差会直接变成水压误差。</tr>
 <tr><td>用水量<td>单位可选 L/s、m³/h 或 m³/d。没有时，可以填总用水量，按管长分配。</tr>
 <tr><td>总水头<td>水源的水面高程，或泵站出口的高程加水压，单位是米。没有时取 50 m，请务必改成实际值。</tr></table></div>
-<h3>坐标</h3>
+<h3 id="prepare-3">坐标</h3>
 <p>经纬度和平面坐标都可以，但各图层必须一致。平面坐标的单位应是米。</p>
+<h3 id="prepare-4">打开之前的检查清单</h3>
+<ul class="check"><li>只导出供水管线，去掉污水、雨水和其他管线。</li><li>管线图层有管径字段，单位统一为毫米。</li><li>有表示使用状态的字段，能分出废弃管。</li><li>知道水源在哪里，以及它的总水头。</li><li>知道整个区域的日供水量。</li><li>坐标单位是米，或者是经纬度，各图层一致。</li><li>数据已获得单位许可，可以用于分析。</li></ul>
+<h3 id="prepare-5">怎样得到水源的总水头</h3>
+<div class="t"><table><tr><th>水源类型<th>算法<th>例子</tr>
+<tr><td>高位水库、水塔<td>水面高程<td>水库水面高程 85 m，填 85</tr>
+<tr><td>泵站<td>压力表处高程＋出口压力（MPa × 102）<td>高程 20 m，出口压力 0.40 MPa，填 20＋41＝61</tr>
+<tr><td>上级管网的接入点<td>接入点高程＋该处压力<td>高程 32 m，压力 0.30 MPa，填 32＋31＝63</tr></table></div>
+<p>泵站压力全天会变，先用平均值。需要精确模拟水泵启停时，请在 EPANET 中建立水泵。</p>
+<h3 id="prepare-6">怎样估算平均总用水量</h3>
+<p>最好用水厂出口的计量数据：日供水量（m³）除以 86.4，就是 L/s。没有计量时，可以用人口估算：</p>
+<p class="eq">平均用水量（L/s）＝ 人口 × 每人每天综合用水量（L）÷ 86400</p>
+<p>例如 5 万人，每人每天综合用水 200 L，平均约 116 L/s。综合用水量因地区和产业差别很大，请采用当地数据。</p>
+<h3 id="prepare-7">从 CAD 或 QGIS 准备数据</h3>
+<ol><li>在 QGIS 中打开 DXF（DWG 先另存为 DXF），只保留供水管线所在的图层。</li><li>把管径标注转成管线的属性。标注位置不规则时，需要人工核对。</li><li>设置正确的坐标系，另存为 Shapefile，编码选 UTF-8。</li><li>把同名的 .shp、.dbf、.prj 打包成一个 zip，拖进软件。</li></ol>
 
-<h2 id="data">4. 数据：读入与筛选</h2>
-<figure class="half"><img src="manual/data.jpg" alt="数据页面"><figcaption>数据页面</figcaption></figure>
-<h3>先核对字段对应关系</h3>
+<h2 id="data">5. 数据：读入与筛选</h2>
+<figure class="half"><a class="im-d" href="manual/dark/data.webp" target="_blank"><img src="manual/dark/data.webp" width="744" height="1440" loading="lazy" decoding="async" alt="数据页面"></a><a class="im-l" href="manual/light/data.webp" target="_blank"><img src="manual/light/data.webp" width="744" height="1440" loading="lazy" decoding="async" alt="数据页面"></a><figcaption>数据页面</figcaption></figure>
+<h3 id="data-1">先核对字段对应关系</h3>
 <p>软件会根据字段名猜测哪一列是管径、哪一列是管材，例如“管径”“口径”“DN”都会识别为管径。展开每个图层下的“字段对应关系”检查一遍。猜错了就在下拉框中改正。管径写成 <code>DN200</code> 这样的文字也能读取。</p>
-<h3>排除不参与计算的管线</h3>
+<h3 id="data-2">排除不参与计算的管线</h3>
 <ul><li><b>按字段筛选</b>：选择表示使用状态的字段，取消勾选“废弃”“停用”等。常见的废弃状态会默认排除。</li><li><b>忽略小管径</b>：填入一个管径，小于它的管线不参与计算。入户小管数量多、对干管影响小，通常可以忽略。</li></ul>
-<h3>坐标系</h3>
+<h3 id="data-3">坐标系</h3>
 <p>要叠加底图，软件必须知道坐标系。经纬度数据不用设置。有 .prj 文件时会自动采用。否则请在下拉框中选择 CGCS2000 三度带的中央经线，例如 117°。选错时，管网会出现在错误的地方，对照底图就能看出来。</p>
 <p>各城市自己的地方坐标系不能直接叠加底图，请先转换。不设置坐标系也不影响计算。</p>
 
-<h2 id="fix">5. 修复：检查管网</h2>
+<h2 id="fix">6. 修复：检查管网</h2>
+<p>GIS 数据是为画图和管理资产建的。图上看着连在一起的管线，数据里可能是断开的；对计算来说，断开就是不通水。下面是四种最常见的情况。</p>
+<div class="dia"><svg viewBox="0 0 900 314" role="img" aria-label="四种常见的数据问题，上排为原始数据，下排为修复后"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--mute)"/></marker></defs><text x="112" y="24" class="h c">端点没有接上</text><rect class="b" x="8" y="40" width="208" height="104" rx="6"/><rect class="b" x="8" y="176" width="208" height="104" rx="6"/><path class="l" d="M112 149V170" marker-end="url(#ar)"/><g transform="translate(8 40)"><path class="p" d="M22 60H94M112 48H186"/><circle cx="103" cy="54" r="17" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 4"/></g><g transform="translate(8 176)"><path class="p" d="M22 54H186"/><circle class="n" cx="103" cy="54" r="6"/></g><text x="112" y="304" class="m c">合并为一个节点</text><text x="337" y="24" class="h c">支管没有接通</text><rect class="b" x="233" y="40" width="208" height="104" rx="6"/><rect class="b" x="233" y="176" width="208" height="104" rx="6"/><path class="l" d="M337 149V170" marker-end="url(#ar)"/><g transform="translate(233 40)"><path class="p" d="M22 72H186M104 20V58"/><circle cx="104" cy="66" r="17" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 4"/></g><g transform="translate(233 176)"><path class="p" d="M22 72H186M104 20V72"/><circle class="n" cx="104" cy="72" r="6"/></g><text x="337" y="304" class="m c">打断干管并接入</text><text x="562" y="24" class="h c">同一根管画了两次</text><rect class="b" x="458" y="40" width="208" height="104" rx="6"/><rect class="b" x="458" y="176" width="208" height="104" rx="6"/><path class="l" d="M562 149V170" marker-end="url(#ar)"/><g transform="translate(458 40)"><path class="p" d="M22 48H186"/><path class="p x" d="M22 60H186"/></g><g transform="translate(458 176)"><path class="p" d="M22 54H186"/></g><text x="562" y="304" class="m c">只保留一条</text><text x="787" y="24" class="h c">缺少管径</text><rect class="b" x="683" y="40" width="208" height="104" rx="6"/><rect class="b" x="683" y="176" width="208" height="104" rx="6"/><path class="l" d="M787 149V170" marker-end="url(#ar)"/><g transform="translate(683 40)"><path class="p" d="M22 62H70M138 62H186"/><path class="p x" d="M70 62H138" stroke-dasharray="2 9"/><text x="46" y="42" class="m c">DN200</text><text x="104" y="42" class="xt c">?</text><text x="162" y="42" class="m c">DN150</text></g><g transform="translate(683 176)"><path class="p" d="M22 62H186"/><circle class="n" cx="70" cy="62" r="6"/><circle class="n" cx="138" cy="62" r="6"/><text x="46" y="42" class="m c">DN200</text><text x="104" y="42" class="at c">DN150</text><text x="162" y="42" class="m c">DN150</text></g><text x="787" y="304" class="m c">按相邻管推断，待核实</text></svg></div>
+
 <p>打开 GIS 数据后先看这一页。上方四个数字分别是：已自动修复、待处理、已估算需核实、管段连通率。连通率是连到水源的管段所占的比例，越接近 100% 越好。</p>
-<h3>建议的处理顺序</h3>
+<h3 id="fix-1">建议的处理顺序</h3>
 <ol><li>看连通率。如果很低，先查水源是否识别正确，再查容差是否太小。</li><li>处理红色的“待处理”。</li><li>核实橙色的“已估算”，特别是大口径管线和水源的数值。</li><li>抽查几处绿色的“已修复”，确认软件没有接错。</li></ol>
-<h3>连接容差</h3>
+<h3 id="fix-2">连接容差</h3>
 <p>两个端点的距离小于容差时，视为同一个点。一般数据的默认值是 0.3 m。容差太小，断点接不上；太大，会把本来不相连的平行管线接在一起。建议从 0.3 m 开始，逐步放大到 1 m，每次看连通率是否明显提高，不再提高就停下。</p>
-<h3>每种问题的含义</h3>
+<h3 id="fix-3">每种问题的含义</h3>
 <div class="t"><table><tr><th>问题<th>软件怎样处理<th>你需要做什么</tr>
 <tr><td>端点未重合<td>容差以内的端点合并成一个节点。有测量点时以测量点的位置为准。<td>抽查。不该相连时取消勾选“修复”。</tr>
 <tr><td>T 接未打断<td>支管接在干管中间，但干管在此处没有断开。软件将干管打断并接上。<td>抽查。</tr>
@@ -126,20 +185,20 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <tr><td>孤立点<td>附近没有管线的点不参与计算。<td>确认是否缺少管线。</tr>
 <tr><td>水源<td>水源没有总水头时取 50 m。<td>必须填写实际值，它决定整个管网的压力水平。</tr></table></div>
 <p>选中某一类问题后，可以用“这一类全部修复”或“这一类全部不修复”一次处理。清单在屏幕上显示前 200 条，完整清单可以在“导出”中保存。</p>
-<h3>没有识别到水源时</h3>
+<h3 id="fix-4">没有识别到水源时</h3>
 <p>在地图上点击水厂或水库所在的节点，填写总水头，再点“设为水源”。可以设多个。设错了，再点它一次，选择“取消水源”。</p>
-<h3>查看修复前后的区别</h3>
+<h3 id="fix-5">查看修复前后的区别</h3>
 <p>用地图左上角的“原始数据”和“模型”切换，对照同一位置。原始数据保持不变，所有修复只作用于生成的模型。</p>
 
-<h2 id="calc">6. 计算：看全天压力</h2>
+<h2 id="calc">7. 计算：看全天压力</h2>
 <p>计算是自动的，改动任何设置后都会重新计算。</p>
-<h3>四个主要数字</h3>
+<h3 id="calc-1">四个主要数字</h3>
 <div class="t"><table><tr><th>数字<th>含义</tr>
 <tr><td>需水量<td>这个时刻所有用户想用的水。</tr>
 <tr><td>缺供水量<td>因水压不足或停水而供不上的部分。</tr>
 <tr><td>最低压力<td>用水节点中最低的水压。10 m 约等于 0.1 MPa，或 1 公斤压力。</tr>
 <tr><td>低压节点<td>水压低于“最低压力要求”的节点数。</tr></table></div>
-<h3>计算条件</h3>
+<h3 id="calc-2">计算条件</h3>
 <div class="t"><table><tr><th>设置<th>怎样填</tr>
 <tr><td>平均总用水量<td>数据中没有用水量时才出现。填全天平均值，不是高峰值。例如日供水量 8640 m³，平均就是 100 L/s。软件按管长分配到各节点。</tr>
 <tr><td>最低压力要求<td>默认 28 m，是一般六层住宅需要的压力。请按当地标准修改。它只用来判断和着色，不影响水力计算。</tr>
@@ -147,29 +206,38 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <tr><td>计算 24 小时变化<td>默认打开。关闭后只算一个平均时刻。</tr>
 <tr><td>用水时变化系数<td>24 个数，对应 0 时到 23 时，平均值应为 1。默认是示意曲线，有实测数据时请替换。</tr></table></div>
 <p>打开 .inp 时，时长、用水曲线和控制规则都按文件中的设置。</p>
-<h3>怎样看结果</h3>
+<h3 id="calc-3">怎样看结果</h3>
 <ul><li>先停在“高峰”时刻看低压区，再看夜间。夜间用水少，水压最高，过高的水压会增加漏损和爆管。</li><li>把地图改为按“流速”着色。流速过大的管段水头损失大，可能是瓶颈；长期很小的管段，水容易滞留。</li><li>对低压节点查看供水路径剖面，判断是管径问题还是地势问题。</li></ul>
+<h3 id="calc-4">判读参考</h3>
+<p>下面的数值用来快速判断结果是否合理。正式项目以现行标准和当地规定为准。</p>
+<div class="t"><table><tr><th>指标<th>参考值<th>说明</tr>
+<tr><td>最小服务水头<td>一层 10 m，二层 12 m，以后每加一层增加 4 m<td>《室外给水设计标准》GB 50013-2018 第 3.0.10 条，按直接供水的层数计算。六层即 28 m</tr>
+<tr><td>市政消火栓<td>平时压力不小于 0.14 MPa；火灾时最不利点流量不小于 15 L/s，压力不小于 0.10 MPa<td>《消防设施通用规范》GB 55036-2022 第 3.0.3 条</tr>
+<tr><td>经济流速<td>DN100 到 DN400 约 0.6 到 0.9 m/s，更大的管约 0.9 到 1.4 m/s<td>教材中的常用平均值。明显超过时，检查是否为瓶颈</tr>
+<tr><td>长期低流速<td>全天都低于 0.1 m/s 左右<td>经验值。水容易滞留，结合水龄查看</tr></table></div>
+<h3 id="calc-5">结果看起来不对时，先查什么</h3>
+<ol><li>高峰需水量是否等于平均用水量乘以高峰系数。默认曲线的高峰系数是 1.65，在 7 时。</li><li>水源附近的压力是否接近“总水头减地面高程”。差得多，说明水头或高程填错。</li><li>有没有一段干管流速特别大。常见原因是管径填错，例如把 DN300 写成 DN30。</li><li>低压点是否集中在一处。集中时查上游干管和连接关系，零散时查高程。</li></ol>
 
-<h2 id="plan">7. 方案：关管与改管径</h2>
+<h2 id="plan">8. 方案：关管与改管径</h2>
 <p>方案是在现状模型上的一组改动。现状本身不变，因此可以放心尝试。</p>
-<figure><img src="manual/plan.jpg" alt="方案页面，显示关闭一段管后的对比"><figcaption>关闭通往西北侧村庄的管段后，118 个节点停水。左侧对比表中，变差的数字为红色。</figcaption></figure>
-<h3>可以做的改动</h3>
+<figure><a class="im-d" href="manual/dark/plan.webp" target="_blank"><img src="manual/dark/plan.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="方案页面，显示关闭一段管后的对比"></a><a class="im-l" href="manual/light/plan.webp" target="_blank"><img src="manual/light/plan.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="方案页面，显示关闭一段管后的对比"></a><figcaption>关闭通往西北侧村庄的管段后，118 个节点停水。左侧对比表中，变差的数字为红色。</figcaption></figure>
+<h3 id="plan-1">可以做的改动</h3>
 <ul><li><b>关闭管段</b>：点管段，再点“关闭此管”，用来模拟爆管或检修停水。</li><li><b>修改管径</b>：在同一张卡片中填入新管径，点“修改”，用来评估改造效果。范围是 10 到 4000 mm。</li><li><b>用水量倍数</b>：填 1.2 表示所有用水量增加 20%，用来看未来增长。</li></ul>
 <p>改动会列在“改动内容”中，点“移除”可以单独取消。</p>
-<h3>比较多个方案</h3>
+<h3 id="plan-2">比较多个方案</h3>
 <ol><li>点“新建”得到空白方案，或点“复制”在当前方案上继续改。</li><li>在名称框中起一个容易认的名字，例如“DN200 换 DN300”。</li><li>有两个以上的方案时，点“计算并对比全部方案”。表格比较的是用水高峰时刻。</li></ol>
 <p>有改动后，地图可以按“压力变化”着色，直接看出哪些地方变好、哪些地方变差。</p>
-<h3>例子：评估一次检修</h3>
+<h3 id="plan-3">例子：评估一次检修</h3>
 <ol><li>新建方案，命名为“检修”。</li><li>点要检修的管段并关闭。如果实际阀门会同时关掉相邻几段，把那几段也关闭。</li><li>看“停水节点”和“缺供水量”。</li><li>拖动时间轴，找影响最小的时段。</li></ol>
 
-<h2 id="risk">8. 分析：失效、消防、水龄</h2>
+<h2 id="risk">9. 分析：失效、消防、水龄</h2>
 <p>三项分析都以当前选中的方案为基础。方案没有改动时，就是现状。改动模型后，之前的分析结果会清除，需要重新运行。</p>
-<h3>逐管失效分析</h3>
-<figure><img src="manual/critical.jpg" alt="逐管失效分析结果"><figcaption>颜色越红，这段管关闭后缺水越多。</figcaption></figure>
+<h3 id="risk-1">逐管失效分析</h3>
+<figure><a class="im-d" href="manual/dark/critical.webp" target="_blank"><img src="manual/dark/critical.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="逐管失效分析结果"></a><a class="im-l" href="manual/light/critical.webp" target="_blank"><img src="manual/light/critical.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="逐管失效分析结果"></a><figcaption>颜色越红，这段管关闭后缺水越多。</figcaption></figure>
 <p>软件在用水高峰时逐一关闭管段，记录每次新增的缺供水量和低压节点，按影响大小排序。排在前面的管段是检修、更换和增设连通管时应优先考虑的对象。</p>
 <ul><li>默认分析流量最大的 300 段，可以增加。管段越多，时间越长，中途可以停止并保留已完成的部分。</li><li>表中显示前 15 段，全部结果可以导出为 CSV。点一行，地图会移到那段管。</li><li>这里假设每段管都能单独关闭。实际阀门间距更大时，停水范围也会更大。</li></ul>
-<h3>消防流量校核</h3>
-<figure><img src="manual/fire.jpg" alt="消防流量校核结果"><figcaption>红色和橙色的节点达不到设定的消防流量。</figcaption></figure>
+<h3 id="risk-2">消防流量校核</h3>
+<figure><a class="im-d" href="manual/dark/fire.webp" target="_blank"><img src="manual/dark/fire.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="消防流量校核结果"></a><a class="im-l" href="manual/light/fire.webp" target="_blank"><img src="manual/light/fire.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="消防流量校核结果"></a><figcaption>红色和橙色的节点达不到设定的消防流量。</figcaption></figure>
 <p>软件在用水高峰时，依次让每个节点额外取出消防流量，检查剩余水压是否达标，并试算该点最多能取多少水。</p>
 <div class="t"><table><tr><th>设置<th>默认值<th>说明</tr>
 <tr><td>消防流量<td>15 L/s<td>按当地规范和建筑类型填写。</tr>
@@ -177,15 +245,15 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <tr><td>只检查管径不小于<td>100 mm<td>小管一般不接消火栓。</tr>
 <tr><td>最多检查<td>300 个节点<td>超过时均匀抽取，所以没有检查到的节点不代表合格。</tr></table></div>
 <p>每次只算一个点取水，不考虑多处同时灭火，也不考虑消火栓本身的水头损失。</p>
-<h3>水龄</h3>
-<figure><img src="manual/age.jpg" alt="水龄计算结果"><figcaption>颜色越偏红，水停留得越久。</figcaption></figure>
+<h3 id="risk-3">水龄</h3>
+<figure><a class="im-d" href="manual/dark/age.webp" target="_blank"><img src="manual/dark/age.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="水龄计算结果"></a><a class="im-l" href="manual/light/age.webp" target="_blank"><img src="manual/light/age.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="水龄计算结果"></a><figcaption>颜色越偏红，水停留得越久。</figcaption></figure>
 <p>水龄是水从水源流到某处所用的时间。时间越长，余氯越少，水质风险越高。软件至少连续模拟 72 小时，取最后 24 小时的平均值。水龄长的地方通常在管网末端、用水很少的支管和水箱附近。</p>
 <p>没有用水的管网末端，数值会接近模拟时长。这表示水基本不动，不是准确的停留时间。</p>
 
-<h2 id="map">9. 地图与底图</h2>
-<figure><img src="manual/layers.jpg" alt="底图选择面板与高清航拍"><figcaption>点地图右侧第一个按钮选择底图。</figcaption></figure>
+<h2 id="map">10. 地图与底图</h2>
+<figure><a class="im-d" href="manual/dark/layers.webp" target="_blank"><img src="manual/dark/layers.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="底图选择面板与高清航拍"></a><a class="im-l" href="manual/light/layers.webp" target="_blank"><img src="manual/light/layers.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="底图选择面板与高清航拍"></a><figcaption>点地图右侧第一个按钮选择底图。</figcaption></figure>
 <div class="t"><table><tr><th>底图<th>清晰度与范围<th>是否需要密钥</tr>
-<tr><td>高清航拍<td>约 0.5 m，能看清房屋和道路。只有示例 Turangi 镇可用。<td>不需要</tr>
+<tr><td>高清航拍<td>管线附近约 0.25 m，能看清房屋和道路。只有示例 Turangi 镇可用。<td>不需要</tr>
 <tr><td>卫星<td>全球，约 10 m 分辨率。适合看城市、河流和农田的位置，看不清街道。<td>不需要</tr>
 <tr><td>天地图影像<td>国内高清影像，带中文地名。<td>免费申请</tr>
 <tr><td>Esri 影像<td>全球高清影像。<td>注册后有免费额度</tr>
@@ -193,23 +261,23 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <tr><td>天地图<td>国内道路和中文地名。<td>免费申请</tr>
 <tr><td>自定义<td>自己的瓦片服务，例如单位内网的影像。<td>视服务而定</tr>
 <tr><td>无<td>不联网，只显示管网。<td>不需要</tr></table></div>
-<h3>申请天地图密钥</h3>
+<h3 id="map-1">申请天地图密钥</h3>
 <ol><li>打开天地图官网 <a href="https://www.tianditu.gov.cn/">tianditu.gov.cn</a>，注册并登录。</li><li>在开发者控制台创建应用，类型选“浏览器端”。如果要求填写域名，填 <code>pipe-doctor.github.io</code>。</li><li>复制得到的密钥。在软件中选择“天地图影像”，粘贴密钥并按回车。</li></ol>
 <p>密钥只保存在你的浏览器中，不会写进项目文件。请不要把自己的密钥发给别人。</p>
-<h3>自定义底图</h3>
+<h3 id="map-2">自定义底图</h3>
 <p>填写瓦片地址，例如 <code>https://example.com/tiles/{z}/{x}/{y}.png</code>。地址要以 https 开头，使用网络墨卡托投影（EPSG:3857）。提供瓦片的服务器需要允许跨域访问。使用前请确认你有权使用该地图。</p>
-<h3>主题、侧栏颜色和语言</h3>
+<h3 id="map-3">主题、侧栏颜色和语言</h3>
 <p>点侧栏底部的“外观”设置，软件会记住你的选择。投影或打印截图时，浅色主题通常更合适。导出的报告始终是浅色。切换语言会重新载入页面，项目会先自动保存。</p>
-<h3>国内坐标偏移</h3>
+<h3 id="map-4">国内坐标偏移</h3>
 <p>天地图使用 CGCS2000，与本软件一致。高德和百度的地图经过加偏，位置会相差几百米，不要作为自定义底图使用。</p>
 
-<h2 id="out">10. 导出与保存</h2>
+<h2 id="out">11. 导出与保存</h2>
 <p>点右上角的“导出”。</p>
-<h3>分析报告</h3>
-<figure class="half"><img src="manual/export.jpg" alt="报告设置"><figcaption>报告设置</figcaption></figure>
+<h3 id="out-1">分析报告</h3>
+<figure class="half"><a class="im-d" href="manual/dark/export.webp" target="_blank"><img src="manual/dark/export.webp" width="744" height="1720" loading="lazy" decoding="async" alt="报告设置"></a><a class="im-l" href="manual/light/export.webp" target="_blank"><img src="manual/light/export.webp" width="744" height="1720" loading="lazy" decoding="async" alt="报告设置"></a><figcaption>报告设置</figcaption></figure>
 <ol><li>先在“分析”中运行需要的项目。报告只包含已经运行过的分析。</li><li>展开“报告设置”，填写标题、委托单位、项目编号、编制人和日期。没有填的项目不会出现在报告中。</li><li>填写编制单位，选择标志图片（PNG 或 JPG）。这两项保存在本机，以后的项目会自动使用。</li><li>在“说明与结论”中写下主要发现和建议，它会放在报告开头。</li><li>在“包含的内容”中取消不需要的部分。</li><li>点“预览报告”，在新页面右下角点“打印 / 另存为 PDF”。点“下载网页文件”可以得到一个方便发送的文件。</li></ol>
 <p>报告使用当前的界面语言。需要英文报告时，先把语言切换为 English。计算条件与局限始终保留在报告末尾，避免读者误用结果。</p>
-<h3>其他文件</h3>
+<h3 id="out-2">其他文件</h3>
 <div class="t"><table><tr><th>文件<th>内容</tr>
 <tr><td>EPANET 模型 .inp<td>现状模型，可以用 EPANET 或其他兼容软件继续编辑，坐标与原始数据一致。</tr>
 <tr><td>方案模型 .inp<td>包含当前方案的关管、改管径和用水量倍数。方案有改动时出现。</tr>
@@ -217,27 +285,95 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <tr><td>节点结果 CSV<td>各节点当前时刻的压力和全天最低压力，可用 Excel 打开。</tr>
 <tr><td>失效分析、消防流量 CSV<td>完成对应分析后出现。</tr>
 <tr><td>问题清单 CSV<td>全部数据问题的位置、状态和采用值，可以交给外业人员核实。</tr></table></div>
-<h3>保存项目</h3>
+<h3 id="out-3">保存项目</h3>
 <ul><li>软件会自动把项目保存在这个浏览器中，可以同时保留多个。刷新或关闭网页后，内容仍在“我的项目”里。</li><li>点项目名称，选择“下载项目文件”，会得到一个 .json 文件，含原始数据、全部设置和方案。发给同事，对方用“新建项目”打开就能接着做。</li><li>想在大改之前留一份，点项目名称，选择“创建副本”。</li></ul>
 <p class="note">项目只存在当前电脑的当前浏览器中，清除浏览器数据时会一起删除。重要的项目请下载项目文件备份。项目文件含有管网数据，发送时请遵守单位的保密规定。</p>
 
-<h2 id="keys">11. 快捷键</h2>
-<div class="t"><table><tr><td>Ctrl+Z<td>撤销，最多 100 步</tr><tr><td>Ctrl+Y<td>重做，也可以用 Ctrl+Shift+Z</tr><tr><td>Ctrl+K<td>搜索编号</tr><tr><td>空格<td>播放或暂停时间轴</tr><tr><td>← →<td>前一个或后一个时刻</tr><tr><td>Esc<td>取消选择，关闭弹出的面板</tr><tr><td>滚轮<td>缩放地图</tr><tr><td>按住左键拖动<td>移动地图</tr></table></div>
+<div class="part">实例与校核</div>
 
-<h2 id="faq">12. 常见问题</h2>
-<h3>管网数据会上传到网上吗？</h3><p>不会。读取、修复和计算都在你的电脑上完成。只有使用底图时，浏览器会向地图服务请求所看区域的图片，对方因此能知道你在看哪个区域。如果这也不允许，把底图设为“无”。</p>
-<h3>没有网络能用吗？</h3><p>能，但不能显示底图。请先在有网络时把软件网页另存到电脑（保存类型选“仅 HTML”），之后双击打开。</p>
-<h3>打开后没有管径，或中文是乱码？</h3><p>检查是否同时选中了 .dbf 文件。软件会自动识别 UTF-8 和 GBK。仍有乱码时，在 GIS 软件中另存为 UTF-8 编码再试。</p>
-<h3>提示各图层坐标系不一致？</h3><p>一个图层是经纬度，另一个是平面坐标。请在 GIS 软件中统一后再打开。</p>
-<h3>连通率很低？</h3><p>依次检查：水源是否正确；容差是否太小；筛选时是否误删了主干管；数据是否本来就包含几个独立的供水区。</p>
-<h3>全部节点水压都很高或很低？</h3><p>多半是水源总水头不对。总水头是从海平面算起的高度，不是出口压力。例如泵站地面高程 20 m，出口压力 40 m，总水头应填 60 m。也请检查高程的单位和基准。</p>
-<h3>需水量是 0？</h3><p>数据中没有用水量。在“计算”中填写平均总用水量。</p>
-<h3>最低压力出现负数？</h3><p>表示该处的水压低于大气压，可能是地势过高、管径过小或模型设置有误。水泵吸水侧的节点也可能出现较小的负值。示例 Net3 的高峰时刻就是这种情况，属于模型本身的特点。</p>
-<h3>提示计算没有完全收敛？</h3><p>结果不够可靠。常见原因是管径或水头设置不合理。先检查刚刚改过的内容。</p>
-<h3>底图不显示？</h3><p>检查网络和坐标系设置。部分单位网络会拦截外部地图，可以换一种底图，或使用单位内网的瓦片服务。</p>
-<h3>数据量大时很慢？</h3><p>在“数据”中忽略小管径管线，或减少失效分析的管段数。</p>
+<h2 id="case">12. 完整实例：Turangi 镇</h2>
+<p>这一章用示例数据走完整个流程，约需 15 分钟。数字来自软件的实际计算，你操作时应得到相同或非常接近的结果。水库水头和用水量是假设值，结论只用来说明方法。</p>
+<h3 id="case-1">第一步：了解任务</h3>
+<p>假设任务是：找出这座镇供水的薄弱环节，并提出优先研究的措施。手里只有公开的管线数据，共 4921 条。</p>
+<h3 id="case-2">第二步：筛选数据</h3>
+<p>在首页打开“真实城镇管网”，进入“数据”。状态字段中，废弃的 527 条已经默认排除。小管径的界限设为 40 mm，去掉入户小管。剩下 1881 条管线。</p>
+<h3 id="case-3">第三步：检查修复结果</h3>
+<p>进入“修复”。软件发现 546 处问题，自动修复了 518 处，得到 1848 段、72.5 km 的管网，97.3% 的管段连通水源。连通率高，说明骨架是完整的。再逐一点开未连通的 51 段，确认其中没有干管。</p>
+<h3 id="case-4">第四步：看全天压力</h3>
+<p>进入“计算”。平均总用水量是 40 L/s，7 时达到高峰 66 L/s（40 × 1.65）。</p>
+<figure><a class="im-d" href="manual/dark/calc.webp" target="_blank"><img src="manual/dark/calc.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Turangi 镇高峰时刻的压力"></a><a class="im-l" href="manual/light/calc.webp" target="_blank"><img src="manual/light/calc.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Turangi 镇高峰时刻的压力"></a><figcaption>7 时的压力分布。</figcaption></figure>
+<p>高峰时有 22 个节点低于 28 m，最低约 3 m，缺供水量只有 0.5 L/s。低压点很少，说明平时供水基本够用。点开低压节点，查看供水路径和剖面，可以判断是地势还是管径造成的。</p>
+<h3 id="case-5">第五步：找最关键的管段</h3>
+<p>进入“分析”，运行“逐管失效分析”。</p>
+<figure><a class="im-d" href="manual/dark/critical.webp" target="_blank"><img src="manual/dark/critical.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="逐管失效分析结果"></a><a class="im-l" href="manual/light/critical.webp" target="_blank"><img src="manual/light/critical.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="逐管失效分析结果"></a><figcaption>红色管段关闭后，缺供水量最大。</figcaption></figure>
+<p>结果很清楚：水库出口附近的几段主干管，任何一段关闭，高峰时约 95% 的用水都无法供应。这说明模型中的管网只有一条主要供水通道，没有备用路径。</p>
+<h3 id="case-6">第六步：模拟一次停水</h3>
+<p>再看影响中等的管段。在结果表中点第 9 行，也就是通往西北侧村庄的 DN100 管，再点“关闭此管”，然后进入“方案”。</p>
+<figure><a class="im-d" href="manual/dark/plan.webp" target="_blank"><img src="manual/dark/plan.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="关闭一段管后的方案对比"></a><a class="im-l" href="manual/light/plan.webp" target="_blank"><img src="manual/light/plan.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="关闭一段管后的方案对比"></a><figcaption>停水节点从 0 增加到 118 个，低压节点从 22 增加到 140 个，缺供水量从 0.5 L/s 增加到 5.4 L/s。</figcaption></figure>
+<h3 id="case-7">第七步：写结论</h3>
+<p>好的结论包含发现、依据、建议和限制四部分，可以这样写：</p>
+<p class="quote">模型显示，全镇依赖一条主干管供水。水库附近任何一段关闭，用水高峰时约 95% 的用水无法供应。建议优先研究增设第二条供水通道，并核实主干管上阀门的位置和状态。本结论依据未经实测校核的模型，水库水头和用水量为假设值，实施前应补充实测。</p>
+<p>把这段文字填入“报告设置”中的“说明与结论”，再预览报告。</p>
+<figure><a class="im-d" href="manual/dark/report.webp" target="_blank"><img src="manual/dark/report.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="分析报告样张"></a><a class="im-l" href="manual/light/report.webp" target="_blank"><img src="manual/light/report.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="分析报告样张"></a><figcaption>报告开头是项目信息和结论，后面是数据和局限。</figcaption></figure>
 
-<h2 id="method">13. 计算方法</h2>
+<h2 id="calibrate">13. 模型校核</h2>
+<p>校核就是拿实测数据和计算结果对照，调整不确定的参数，直到两者足够接近。本软件不能自动校核，但可以用下面的方法完成。</p>
+<h3 id="calibrate-1">步骤</h3>
+<ol><li><b>先核对事实。</b>确认主干管的管径、连接关系和阀门开关状态。常见的大误差来自一个本该开着却关着的阀门，而不是粗糙系数。</li>
+<li><b>选测点。</b>至少包括水源出口、管网最高处、末端和几处用水集中的地方。测点与水源之间的水头损失要明显大于仪表误差，否则测了也分辨不出对错。</li>
+<li><b>测一整天。</b>同时记录各点压力和水源出口流量，每 5 到 15 分钟一次。记下当天有没有检修、爆管等异常。测点高程也要测准。</li>
+<li><b>替换用水数据。</b>用实测流量算出平均用水量和 24 个时变化系数，填入“计算”。</li>
+<li><b>比较。</b>在“导出”中保存节点结果 CSV，与实测值放在同一张表里，分别看高峰和夜间。</li>
+<li><b>调整参数。</b>按下表判断先调哪一项。每次只改一项，并记录理由。</li>
+<li><b>换一天验证。</b>用没有参与调整的另一天数据检查。只在一天对得上，不算校核完成。</li></ol>
+<h3 id="calibrate-2">根据偏差判断原因</h3>
+<div class="t"><table><tr><th>现象<th>可能的原因<th>调整什么</tr>
+<tr><td>所有测点在全天都偏高或偏低，差值相近<td>水源水头或高程基准不对<td>水源总水头，测点高程</tr>
+<tr><td>夜间吻合，高峰时计算值偏高<td>实际水头损失更大<td>降低旧管的 C 值，核对管径和用水量，查找没有全开的阀门</tr>
+<tr><td>夜间吻合，高峰时计算值偏低<td>实际水头损失更小<td>检查遗漏的连通管，核对管径</tr>
+<tr><td>只有一个测点不符<td>局部连接错误，或该点高程不准<td>检查周围的断点和阀门</tr>
+<tr><td>夜间用水明显大于曲线<td>漏损或夜间用户<td>修改时变化系数，单独核对大用户</tr></table></div>
+<p>C 值需要导出 .inp，在 EPANET 中修改后再打开。</p>
+<h3 id="calibrate-3">误差多大算合格</h3>
+<p>没有统一的数值，要看用途。Autodesk 的建模文档给出的一般目标是计算值与实测值相差 5% 到 10%，并说明应视系统而定。请在开始前与委托方书面约定允许误差、测点数量和用途。</p>
+<p class="note">不要为了对上数字，把 C 值调到不合理的范围，例如旧铸铁管超过 130。这通常是在用一个错误掩盖另一个错误。</p>
+
+<div class="part">参考</div>
+
+<h2 id="trouble">14. 故障排查</h2>
+<div class="t"><table><tr><th>现象<th>常见原因<th>处理办法</tr>
+<tr><td>文件无法读取<td>只选了 .shp，或 zip 中没有 Shapefile<td>把 .shp、.dbf、.prj 一起选中，或重新打包</tr>
+<tr><td>没有找到管线图层<td>文件只含点或面<td>导出线要素。用面表示的管线需要先转成中心线</tr>
+<tr><td>没有管径，或中文是乱码<td>缺少 .dbf，或编码特殊<td>补上 .dbf。软件能识别 UTF-8 和 GBK，仍有乱码时另存为 UTF-8</tr>
+<tr><td>提示各图层坐标系不一致<td>一个是经纬度，另一个是平面坐标<td>在 GIS 软件中统一后再打开</tr>
+<tr><td>管网出现在错误的地方<td>中央经线选错，或使用了地方坐标系<td>换一条中央经线。地方坐标系先转换</tr>
+<tr><td>没有识别到水源<td>点图层没有类型字段，或名称特殊<td>在地图上点击水源节点，填写总水头，再点“设为水源”</tr>
+<tr><td>连通率很低<td>水源错误、容差太小、主干管被筛掉，或本来就是几个供水区<td>按这个顺序检查</tr>
+<tr><td>需水量是 0<td>数据中没有用水量<td>在“计算”中填写平均总用水量</tr>
+<tr><td>全部节点压力都很高或很低<td>水源总水头填成了出口压力，或高程单位不对<td>总水头＝高程＋压力</tr>
+<tr><td>最低压力是负数<td>地势过高、管径过小或设置有误<td>查看该点的供水路径剖面。水泵吸水侧出现较小的负值可以是正常的，Net3 就是这样</tr>
+<tr><td>提示计算没有完全收敛<td>管径或水头设置不合理<td>撤销刚才的改动，逐项检查</tr>
+<tr><td>底图不显示<td>没有坐标系、没有网络，或单位网络拦截<td>先查坐标系，再换一种底图，或使用内网瓦片</tr>
+<tr><td>运行很慢<td>管线太多<td>忽略小管径管线，减少失效分析的管段数</tr>
+<tr><td>预览报告没有反应<td>浏览器拦截了新窗口<td>允许弹出窗口，或下载网页文件</tr>
+<tr><td>项目不见了<td>换了浏览器或电脑，或清除了浏览器数据<td>用“新建项目”打开以前下载的项目文件</tr></table></div>
+
+<h2 id="faq">15. 常见问题</h2>
+<h3 id="faq-1">管网数据会上传到网上吗？</h3><p>不会。读取、修复和计算都在你的电脑上完成。只有使用底图时，浏览器会向地图服务请求所看区域的图片，对方因此能知道你在看哪个区域。如果这也不允许，把底图设为“无”。</p>
+<div class="dia"><svg viewBox="0 0 900 236" role="img" aria-label="管网数据只在你的电脑中处理"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--mute)"/></marker></defs><rect x="4" y="4" width="640" height="228" rx="8" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="24" y="36" class="at">你的电脑（浏览器内）</text><rect class="b" x="24" y="78" width="180" height="86" rx="6"/><text x="114" y="114" class="h c">管网文件</text><text x="114" y="140" class="m c">SHP、GeoJSON、INP</text><rect class="b" x="230" y="78" width="180" height="86" rx="6"/><text x="320" y="114" class="h c">修复和计算</text><text x="320" y="140" class="m c">EPANET 在本机运行</text><rect class="b" x="436" y="78" width="180" height="86" rx="6"/><text x="526" y="114" class="h c">项目和报告</text><text x="526" y="140" class="m c">存在本机</text><path class="l" d="M206 121H226" marker-end="url(#ar)"/><path class="l" d="M412 121H432" marker-end="url(#ar)"/><text x="24" y="204" class="m">管网数据、计算结果和项目都不会离开这个框</text><rect class="b" x="752" y="78" width="144" height="86" rx="6"/><text x="824" y="114" class="h c">地图服务</text><text x="824" y="140" class="m c">可以关闭</text><path class="l" d="M646 110H744" marker-end="url(#ar)"/><path class="l" d="M750 134H652" marker-end="url(#ar)"/><text x="697" y="98" class="m c">所看区域</text><text x="697" y="156" class="m c">底图图片</text></svg></div>
+<h3 id="faq-2">没有网络能用吗？</h3><p>能，但不能显示底图。请先在有网络时把软件网页另存到电脑（保存类型选“仅 HTML”），之后双击打开。</p>
+<h3 id="faq-3">没学过水力学能用吗？</h3><p>能操作，也能看懂颜色和主要数字。判断方案是否可行，仍然需要给排水工程师把关。</p>
+<h3 id="faq-4">和 EPANET 有什么区别？</h3><p>计算用的就是 EPANET。它自带的界面适合编辑模型，但不能直接读入有缺陷的 GIS 数据，也没有逐管失效和消防流量的批量分析。两边的 .inp 文件可以互相打开。</p>
+<h3 id="faq-5">能处理多大的管网？</h3><p>示例镇区约 1850 段，算一次全天压力不到一秒。没有设上限，但几万段以上的管网还没有系统测试过。</p>
+<h3 id="faq-6">同一份数据，为什么结果和以前不一样？</h3><p>先比较连接容差、小管径界限、总用水量和最低压力要求。这四项会改变管段数量或统计结果。两次用的示意用水曲线是否相同，也要核对。</p>
+<h3 id="faq-7">可以修改某根管的 C 值吗？</h3><p>软件中不能逐根修改。导出 .inp，在 EPANET 中调整后再打开。</p>
+<h3 id="faq-8">怎样模拟新增用户？</h3><p>整体增长用“用水量倍数”。只在一处增加时，在原始点数据中给附近的点填写用水量，或在 EPANET 中修改该节点后再打开 .inp。</p>
+<h3 id="faq-9">可以模拟换水源或增加连通管吗？</h3><p>可以把任意节点设为水源。增加新管线目前要在 GIS 数据中画好再读入，或在 EPANET 中添加。</p>
+<h3 id="faq-10">怎样和同事一起做？</h3><p>下载项目文件发给对方，对方打开后可以接着做。目前不支持多人同时编辑。</p>
+<h3 id="faq-11">污水和雨水管网能用吗？</h3><p>不能。这两类管道多为重力流，计算方法不同。</p>
+<h3 id="faq-12">报告可以改成单位的格式吗？</h3><p>可以填写单位名称、标志和项目信息，选择包含的内容。需要改版式时，把结果导出为 CSV，再放进自己的模板。</p>
+
+<h2 id="method">16. 计算方法</h2>
 <p class="mute">这一节写给需要审查结果的工程师。</p>
 <ul>
 <li><b>计算引擎</b>：EPANET（通过 epanet-js 0.9.0 调用）。</li>
@@ -248,17 +384,31 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <li><b>消防流量</b>：高峰时刻的稳态计算，用户用水量按足额计。可用流量由反复试算求得，取偏安全的一侧，表中的数值可能略小于理论值。</li>
 <li><b>水龄</b>：至少模拟 72 小时，取最后 24 小时逐时平均，用户用水量按足额计。</li>
 <li><b>时长较长的模型</b>：超过 7 天时，结果的显示间隔会加大，计算本身不变。</li></ul>
-<h3>粗糙系数 C 的默认值</h3>
+<h3 id="method-1">公式</h3>
+<p>节点水量平衡：流入各节点的水量，等于流出水量加该处用水量。</p>
+<p>管段水头损失（海曾-威廉公式，由 EPANET 计算）：</p>
+<p class="eq">h ＝ 10.67 × L × Q<sup>1.852</sup> ÷（C<sup>1.852</sup> × d<sup>4.87</sup>）</p>
+<p class="mute">h 为水头损失（m），L 为管长（m），Q 为流量（m³/s），d 为管径（m），C 为粗糙系数。</p>
+<p>压力不足时的实际供水量：</p>
+<p class="eq">q ＝ q<sub>需</sub> × √（p ÷ p<sub>足</sub>）　（0 &lt; p &lt; p<sub>足</sub>）</p>
+<p class="mute">p 为该点压力，p<sub>足</sub> 为“能足量供水的压力”，默认 10 m。p 小于或等于 0 时不供水。</p>
+<p>按管长分配用水量：每个节点的权重是相连各管段长度之和的一半，水源不分配。</p>
+<h3 id="method-2">求解设置</h3>
+<div class="t"><table><tr><th>项目<th>由 GIS 生成的模型</tr><tr><td>时间步长<td>水力计算、用水曲线和结果都是 1 小时</tr><tr><td>最多迭代次数<td>200</tr><tr><td>收敛精度<td>0.0001</tr><tr><td>局部水头损失<td>不计</tr><tr><td>管径<td>使用数据中的数值。公称直径与实际内径有差别，塑料管尤其明显</tr></table></div>
+<h3 id="method-3">默认用水曲线</h3>
+<div class="t"><table class="nums"><tr><th>时<th>0<th>1<th>2<th>3<th>4<th>5<th>6<th>7<th>8<th>9<th>10<th>11</tr><tr><td>系数<td>0.40<td>0.38<td>0.35<td>0.35<td>0.42<td>0.70<td>1.20<td>1.65<td>1.55<td>1.30<td>1.15<td>1.15</tr><tr><th>时<th>12<th>13<th>14<th>15<th>16<th>17<th>18<th>19<th>20<th>21<th>22<th>23</tr><tr><td>系数<td>1.20<td>1.10<td>1.00<td>1.00<td>1.10<td>1.35<td>1.60<td>1.55<td>1.30<td>1.00<td>0.70<td>0.50</tr></table></div>
+<p>这是居民用水的示意曲线，不是实测值。</p>
+<h3 id="method-4">粗糙系数 C 的默认值</h3>
 <div class="t"><table><tr><th>管材<th>C</tr><tr><td>PE、PVC、PPR 等塑料管<td>145</tr><tr><td>球墨铸铁<td>130</tr><tr><td>石棉水泥<td>130</tr><tr><td>钢管、镀锌管、混凝土管<td>120</tr><tr><td>铸铁（灰口）<td>100</tr><tr><td>其他或未知<td>120</tr></table></div>
 <p>这些是经验值，没有考虑管龄。旧管内壁结垢后，C 值可能明显更低。要修改，请导出 .inp，在 EPANET 中调整后再打开。</p>
 
-<h2 id="limits">14. 适用范围与局限</h2>
+<h2 id="limits">17. 适用范围与局限</h2>
 <p class="note">没有经过实测压力和流量校核的模型，只适合初步分析和方案比较，不能直接用于设计、调度或消防验收。</p>
 <ul><li>由 GIS 生成的模型不包含水泵、阀门和水箱。需要它们时，请在 EPANET 中补充，再打开 .inp。</li><li>用水量按管长分配只是近似。有水表数据时，请先汇总到节点。</li><li>失效分析不考虑阀门的实际位置，不能代替关阀方案。</li><li>不计算水锤、余氯衰减和漏损分布。</li><li>目前只处理有压供水管网，不处理污水和雨水管网。</li></ul>
-<h3>怎样让模型更可信</h3>
+<h3 id="limits-1">怎样让模型更可信</h3>
 <ol><li>核实水源水头和总用水量。这两项影响最大。</li><li>核实所有大口径管线的管径和连接关系。</li><li>选几处有代表性的位置，实测一天的水压。</li><li>对比实测值与计算值，调整 C 值、用水量和阀门状态，直到误差满足要求。</li></ol>
 
-<h2 id="words">15. 名词解释</h2>
+<h2 id="words">18. 名词解释</h2>
 <div class="t"><table>
 <tr><td>GIS<td>地理信息系统。这里指带有位置和属性的管网电子地图。</tr>
 <tr><td>EPANET<td>美国环境保护署开发的供水管网计算软件，免费公开，在行业中广泛使用。</tr>
@@ -271,11 +421,22 @@ body{font-size:10.5pt;line-height:1.7}.wrap{display:block;padding:0;max-width:no
 <tr><td>DN<td>公称直径，单位是毫米。</tr>
 <tr><td>C 值<td>海曾-威廉粗糙系数。越大，管壁越光滑，水头损失越小。</tr>
 <tr><td>剩余压力<td>消火栓取水时，该处仍保留的水压。</tr>
-<tr><td>密钥<td>地图网站发给用户的一串字符，用来识别是谁在使用地图。</tr></table></div>
+<tr><td>密钥<td>地图网站发给用户的一串字符，用来识别是谁在使用地图。</tr><tr><td>水头损失<td>水流过管道时因摩擦减少的水头。</tr>
+<tr><td>水头线<td>沿供水路径把各处总水头连起来的线。</tr>
+<tr><td>时变化系数<td>某一小时用水量与全天平均的比值。</tr>
+<tr><td>压力驱动需水量<td>压力不足时，用户实际得到的水随压力减少的计算方法。</tr>
+<tr><td>环状管网、枝状管网<td>环状管网有多条供水路径，断一处仍可能供水；枝状管网断一处，下游全部停水。</tr>
+<tr><td>校核<td>用实测数据检验并调整模型。</tr>
+<tr><td>水龄<td>水从水源流到某处所用的时间。</tr>
+</table></div>
 
-<h2 id="source">16. 数据来源</h2>
+<h2 id="keys">19. 快捷键</h2>
+<div class="t"><table><tr><td>Ctrl+Z<td>撤销，最多 100 步</tr><tr><td>Ctrl+Y<td>重做，也可以用 Ctrl+Shift+Z</tr><tr><td>Ctrl+K<td>搜索编号</tr><tr><td>空格<td>播放或暂停时间轴</tr><tr><td>← →<td>前一个或后一个时刻</tr><tr><td>Esc<td>取消选择，关闭弹出的面板</tr><tr><td>滚轮<td>缩放地图</tr><tr><td>按住左键拖动<td>移动地图</tr></table></div>
+
+<h2 id="source">20. 数据来源</h2>
 <ul><li>Turangi 供水管线：<a href="https://www.arcgis.com/home/item.html?id=0845aaa0661e49fe9f126ed63505b111">Taupō District Council</a>，CC BY 4.0，有改动。水库水头和用水量为假设值。</li>
 <li>Turangi 航拍：<a href="https://data.linz.govt.nz/">LINZ Data Service</a>，Waikato 0.2m Rural Aerial Photos (2025-2026) 草稿版，CoLAB 授权，CC BY 4.0，已缩放并切片。</li>
 <li>高程：Copernicus DEM GLO-90。</li><li>卫星底图：<a href="https://s2maps.eu">Sentinel-2 cloudless</a>，EOX，含 Copernicus Sentinel 2016、2017 数据，CC BY 4.0。</li>
 <li>矢量底图：OpenFreeMap、OpenMapTiles、OpenStreetMap。</li><li>Net3：EPANET 官方算例，美国环境保护署。</li></ul>
-</main></div></body></html>
+</main></div>
+<script>(function(){var h=[].slice.call(document.querySelectorAll('h2')),c=document.querySelectorAll('nav div[data-c]'),w=0,nav=document.querySelector('nav');function f(){w=0;var id='';h.forEach(function(e){if(e.getBoundingClientRect().top<140)id=e.id});c.forEach(function(d){var on=d.dataset.c===id;if(on!==d.classList.contains('open')){d.classList.toggle('open',on);d.firstChild.classList.toggle('on',on);if(on&&innerWidth>960){var y=d.offsetTop;if(y<nav.scrollTop||y>nav.scrollTop+nav.clientHeight-160)nav.scrollTop=y-120}}})}addEventListener('scroll',function(){w=w||requestAnimationFrame(f)},{passive:true});f();nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('show')})})()</script></body></html>
